@@ -1474,6 +1474,8 @@ html.menu-open .hamburger__bars i:last-child { top: 5px; transform: rotate(-45de
 .site .site-footer { background: var(--navy-deep); border-top: 1px solid var(--line-dark); }
 .site .site-footer__title { font-size: var(--fs-2xs); font-weight: 500; color: var(--on-dark-3); }
 .site .site-footer__links a, .site .site-footer__about { color: var(--on-dark-2); }
+/* Beats ".home p { margin: 0 }" (home.css), which removed this spacing on the home page. */
+.site .site-footer__about { margin-top: 16px; }
 .site .site-footer__links a { min-height: 32px; display: inline-flex; align-items: center; }
 .site .site-footer__hours { display: grid; grid-template-columns: 9.5em auto; gap: 0 8px; font-size: 13px; color: var(--on-dark-2); margin-bottom: 8px; }
 .site .site-footer__hours.is-today { color: #fff; }
@@ -1850,7 +1852,10 @@ html:has(.sv-switch__dd[open]) .wa-fab { opacity: 0; visibility: hidden; }
 .hours--light td { text-align: right; white-space: nowrap; font-size: 14px; }
 .hours--light tr.is-today :is(th, td) { background: var(--accent-tint); color: var(--ink); font-weight: 600; }
 .hours--light tr.is-today th { box-shadow: inset 3px 0 0 var(--accent-ink); }
-.hours__today { margin-left: 8px; padding: 2px 6px; border-radius: var(--r-xs); background: var(--accent); font-size: 11px; font-weight: 600; color: var(--navy-deep); }
+/* Day label and "Hoy" badge: when the badge wraps on narrow screens it lines
+   up with the day text (flex gap only applies between items on one line). */
+.hours__day { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.hours__today { margin-left: 0; padding: 2px 6px; border-radius: var(--r-xs); background: var(--accent); font-size: 11px; font-weight: 600; color: var(--navy-deep); }
 .site .contact-map { margin-top: 48px; gap: 16px; align-items: flex-start; }
 .site .contact-map__frame { aspect-ratio: 16 / 7; border-radius: var(--r-md); border-color: var(--line); }
 @media (max-width: 1023px) { .site .contact-grid { grid-template-columns: 1fr; gap: 40px; } .site .contact-map__frame { aspect-ratio: 4 / 3; } .site .contact-map .btn { width: 100%; } }

@@ -471,7 +471,7 @@ function mnr_hours_footer() {
 function mnr_hours_rows( $indent = '            ' ) {
 	foreach ( mnr_hours_groups() as $group ) {
 		printf(
-			'%s<tr data-days="%s"><th scope="row">%s <span class="hours__today" data-today-mark hidden>Hoy</span></th><td>%s</td></tr>' . "\n",
+			'%s<tr data-days="%s"><th scope="row"><span class="hours__day">%s <span class="hours__today" data-today-mark hidden>Hoy</span></span></th><td>%s</td></tr>' . "\n",
 			$indent, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- whitespace passed by the template.
 			esc_attr( implode( ',', $group['days'] ) ),
 			esc_html( mnr_days_label( $group['days'] ) ),

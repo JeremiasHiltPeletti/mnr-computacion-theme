@@ -400,7 +400,7 @@
 .hours td { text-align: right; white-space: nowrap; font-size: 14px; }
 .hours tr.is-today th, .hours tr.is-today td { color: #fff; font-weight: 600; background: rgba(77,184,245,.12); }
 .hours tr.is-today th { box-shadow: inset 3px 0 0 var(--accent); }
-.hours__today { margin-left: 8px; padding: 2px 6px; border-radius: var(--r-xs); background: var(--accent); font-size: 11px; font-weight: 700; color: var(--navy-deep); }
+.hours__today { margin-left: 0; padding: 2px 6px; border-radius: var(--r-xs); background: var(--accent); font-size: 11px; font-weight: 700; color: var(--navy-deep); }
 @media (min-width: 640px) { .fin__cta { display: flex; flex-wrap: wrap; } }
 @media (min-width: 1024px) { .fin__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 80px; align-items: center; } }
 /* The magnifier belongs to the zoomable gallery; here the photo links to Works. */
