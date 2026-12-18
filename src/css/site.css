@@ -1,0 +1,1875 @@
+/* ==========================================================================
+   MNR Computación — site stylesheet
+   Restrained palette, no gradients or heavy effects.
+   ========================================================================== */
+
+:root {
+  /* ---- Color ---------------------------------------------------------------
+     Everything comes from the logo: navy as the base and ONE sky-blue accent
+     (the light end of the logo mark gradient) for what needs action or
+     attention. Slate neutrals. Measured contrast ratios (WCAG 2.1). */
+  --navy:      #0f1949;   /* dark sections             white on top 16.7:1 */
+  --navy-deep: #0a1238;   /* hero, footer */
+  --brand:     #1b2f7b;   /* brand, icons               white on top 12.1:1 */
+  --brand-dk:  #16265f;
+  --steel:     #274690;   /* links and secondary buttons 8.9:1 on white */
+  --brand-2:   #6d8fd6;   /* desaturated support blue (borders, hover) */
+  --accent:     #4db8f5;  /* the single accent: primary CTA, status, details on
+                             dark. Navy text on top 8.2:1; on navy 7.6:1.
+                             NOT enough on white (2.2:1): use --accent-ink there. */
+  --accent-hi:  #7fd0fa;  /* CTA hover and focus on dark  navy on top 10.6:1 */
+  --accent-ink: #075fa3;  /* the accent as TEXT or mark on light
+                             6.6:1 on white / 6.1:1 on --soft */
+  --accent-tint: #e9f5fd; /* soft "today" background   --ink on top 16.1:1 */
+  --star:      #e8a33d;   /* review stars only (gold, as on Google) */
+  --wa:        #0f7d3e;   /* WhatsApp buttons only      white on top 5.2:1 */
+  --ok:        #13703a;   /* "open now" on light        6.2:1 */
+
+  --ink:   #0f172a;       /* headings                    16.6:1 on --soft */
+  --body:  #334155;       /* body copy                   9.6:1 */
+  --muted: #4f5d75;       /* readable secondary          6.1:1 */
+  --faint: #5f6d84;       /* meta / labels               4.8:1 */
+  --on-dark:   #ffffff;
+  --on-dark-2: #c9d4e8;   /* secondary text on navy     11.2:1 */
+  --on-dark-3: #9fb1d4;   /* meta on navy                7.7:1 */
+
+  --line:  #e2e8f0;       /* borders */
+  --line-2:#cbd5e1;       /* control borders / hover */
+  --line-dark: rgba(201,212,232,.18);
+  --chip:  #eef2f9;       /* selection background */
+  --soft:  #f3f6fa;       /* the only support grey (formerly --soft-1/2/3, all equal) */
+
+  /* ---- Typography ----------------------------------------------------------
+     Archivo for headings and figures (a workmanlike grotesque by Omnibus-Type),
+     Public Sans for reading. No monospace: numbers use Archivo. */
+  --font-display: 'Archivo', 'Archivo Fallback', 'Archivo Fallback Android', system-ui, sans-serif;
+  --font-body: 'Public Sans', 'Public Sans Fallback', 'Public Sans Fallback Android', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-2xs:  13px;                           /* labels */
+  --fs-xs:   14px;                           /* meta, captions */
+  --fs-base: 16px;                           /* body (minimum) */
+  --fs-md:   18px;                           /* leads */
+  --fs-lg:   20px;                           /* h3 */
+  --fs-xl:   24px;                           /* large h3 */
+  --fs-2xl:  clamp(26px, 1.2vw + 21px, 32px);  /* detail h2 */
+  --fs-3xl:  clamp(30px, 2.4vw + 20px, 44px);  /* section h2 */
+  --fs-4xl:  clamp(38px, 4.6vw + 20px, 68px);  /* h1 */
+
+  /* ---- Spacing: 8 steps ---- */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 22px;
+  --sp-6: 30px;
+  --sp-7: 44px;
+  --sp-8: 60px;
+
+  /* ---- Tight radii: instrument-like edges (formerly --r-md = --r-lg) ---- */
+  --r-xs: 4px;    /* tags */
+  --r-sm: 8px;    /* buttons, inputs */
+  --r-md: 12px;   /* cards, panels */
+
+  /* ---- Elevation: 3 levels. At rest, cards rely on their border. ---- */
+  --e1: 0 1px 2px rgba(15,25,73,.06);
+  --e2: 0 10px 28px -10px rgba(15,25,73,.22);
+  --e3: 0 28px 56px -20px rgba(10,18,56,.38);
+  --shadow-sm: var(--e1);
+  --shadow-md: var(--e2);
+  --shadow-lg: var(--e3);
+
+  /* ---- Motion: one curve, three durations ---- */
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --d1: .15s;
+  --d2: .25s;
+  --d3: .4s;
+
+  --max: 1200px;
+  --hdr: 77px;          /* real desktop header height (65px on mobile, see final layer); site.js re-measures it */
+}
+
+/* Body text: Public Sans variable (latin subset, weights 400-700, 24 KB).
+   Preloaded with <link rel=preload>. font-display: swap plus the metric
+   fallback below: if the font is slow, text has the same width and height in
+   Arial and nothing moves when Public Sans arrives. */
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url('../assets/fonts/public-sans.woff2') format('woff2');
+}
+/* Headings: Archivo variable (latin subset, weights 400-700, 31 KB). */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url('../assets/fonts/archivo.woff2') format('woff2');
+}
+/* Fallback fonts with Archivo and Public Sans metrics: until the real font
+   loads, text takes the same width and height and wraps at the same points, so
+   it does not jump when the font arrives. Metrics computed by comparing the
+   width of Spanish text at each real weight (400/500, 600 and 700): Arial on
+   Windows, Mac and iPhone; Roboto on Android.
+   font-display: swap (above): text shows from the first frame and ALWAYS ends
+   in the real font; since the fallback matches, the swap does not move the
+   page. (With "optional" a first visit could stay in Arial.) */
+@font-face { font-family: 'Archivo Fallback'; src: local('Arial'), local('ArialMT'); font-weight: 400 549; size-adjust: 98.81%; ascent-override: 88.86%; descent-override: 21.25%; line-gap-override: 0%; }
+@font-face { font-family: 'Archivo Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 550 649; size-adjust: 95.26%; ascent-override: 92.17%; descent-override: 22.04%; line-gap-override: 0%; }
+@font-face { font-family: 'Archivo Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 650 900; size-adjust: 98.38%; ascent-override: 89.24%; descent-override: 21.35%; line-gap-override: 0%; }
+@font-face { font-family: 'Archivo Fallback Android'; src: local('Roboto'), local('Roboto-Regular'); font-weight: 400 549; size-adjust: 100.28%; ascent-override: 87.56%; descent-override: 20.94%; line-gap-override: 0%; }
+@font-face { font-family: 'Archivo Fallback Android'; src: local('Roboto Bold'), local('Roboto-Bold'); font-weight: 550 649; size-adjust: 101.72%; ascent-override: 86.32%; descent-override: 20.65%; line-gap-override: 0%; }
+@font-face { font-family: 'Archivo Fallback Android'; src: local('Roboto Bold'), local('Roboto-Bold'); font-weight: 650 900; size-adjust: 105.05%; ascent-override: 83.58%; descent-override: 19.99%; line-gap-override: 0%; }
+@font-face { font-family: 'Public Sans Fallback'; src: local('Arial'), local('ArialMT'); font-weight: 400 549; size-adjust: 102.42%; ascent-override: 92.76%; descent-override: 21.97%; line-gap-override: 0%; }
+@font-face { font-family: 'Public Sans Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 550 649; size-adjust: 97.16%; ascent-override: 97.78%; descent-override: 23.16%; line-gap-override: 0%; }
+@font-face { font-family: 'Public Sans Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 650 900; size-adjust: 98.33%; ascent-override: 96.61%; descent-override: 22.88%; line-gap-override: 0%; }
+@font-face { font-family: 'Public Sans Fallback Android'; src: local('Roboto'), local('Roboto-Regular'); font-weight: 400 549; size-adjust: 103.94%; ascent-override: 91.40%; descent-override: 21.65%; line-gap-override: 0%; }
+@font-face { font-family: 'Public Sans Fallback Android'; src: local('Roboto Bold'), local('Roboto-Bold'); font-weight: 550 649; size-adjust: 103.74%; ascent-override: 91.57%; descent-override: 21.69%; line-gap-override: 0%; }
+@font-face { font-family: 'Public Sans Fallback Android'; src: local('Roboto Bold'), local('Roboto-Bold'); font-weight: 650 900; size-adjust: 105.00%; ascent-override: 90.48%; descent-override: 21.43%; line-gap-override: 0%; }
+
+* { box-sizing: border-box; }
+/* Keeps content from shifting sideways when the scrollbar appears/disappears:
+   overflow-y:scroll permanently reserves its width in every browser. (Adding
+   scrollbar-gutter:stable was tried, but that reserved column sits OUTSIDE
+   full-bleed sections such as the hero, which only paint up to the visible
+   viewport edge: it showed as a white vertical strip right of the hero.
+   overflow-y:scroll alone does not have that problem.) */
+html { overflow-y: scroll; }
+/* The native scrollbar (forced always visible above) has a light/white track
+   by default in Chrome/Edge/Safari, which shows as a white vertical strip over
+   the navy hero. Paint it dark so it blends in. */
+html { scrollbar-color: #3a4a8f var(--navy); }
+::-webkit-scrollbar { width: 14px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background-color: #3a4a8f; border-radius: var(--r-sm); border: 3px solid var(--navy); }
+::-webkit-scrollbar-thumb:hover { background-color: var(--brand-2); }
+/* Custom focus ring. The browser default belongs to no design system;
+   keyboard and screen reader users see the same mark as mouse users. */
+:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 3px; border-radius: var(--r-xs); }
+.site-header :focus-visible, .topbar :focus-visible, .cta-final :focus-visible,
+.reviews-section :focus-visible, .site-footer :focus-visible { outline-color: var(--accent-hi); }
+/* Smooth scrolling is enabled only AFTER load (.smooth class via JS), so
+   loading and scroll restoration between pages are not animated (avoids the
+   page jumping up and down on load). */
+@media (prefers-reduced-motion: no-preference) { html.smooth { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--body);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+img { max-width: 100%; display: block; }
+main { display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+a { color: var(--brand); text-decoration: none; }
+a:hover { color: var(--brand-2); }
+::selection { background: rgba(109,143,214,.22); }
+.lucide, svg.lucide { stroke-width: 1.9; }
+
+/* Heading hierarchy: the same on every page (see DESIGN.md). */
+h1, h2, h3 { color: var(--ink); margin: 0; }
+h1 { font-size: var(--fs-4xl); font-weight: 700; line-height: 1.12; letter-spacing: -.02em; }
+h2 { font-size: var(--fs-3xl); font-weight: 700; line-height: 1.18; letter-spacing: -.02em; }
+h3 { font-size: var(--fs-lg); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+b, strong { font-weight: 700; }
+button, input, select, textarea { font-family: inherit; }
+@media (max-width: 767px) {
+  h1 { line-height: 1.16; }
+  h2 { line-height: 1.22; letter-spacing: -.01em; }
+}
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+/* Sections ---------------------------------------------------------------- */
+.section        { padding: 80px 0; }
+.section--tight { padding: 64px 0; }
+.section--soft1 { background: var(--soft); }
+
+/* Section label -----------------------------------------------------------
+   The centered icon label above each H2 was the most repeated pattern on the
+   site (8 times on the home alone) and what made it read as a template. The
+   text stays (it is content) but goes from "decorative badge" to a typographic
+   mark: no icon, smaller, grey, anchored to the left axis with the heading.
+   It informs without demanding attention. */
+.eyebrow {
+  display: block;
+  font-size: var(--fs-2xs); font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--faint);
+  margin-bottom: 10px;
+}
+.eyebrow svg { display: none; }
+
+/* Left-aligned headings: all five were identical (centered, 640px, same
+   block) and that perfect symmetry is what gives a template away. The left
+   axis lines them up with the cards that follow and gives the site a
+   consistent reading column instead of permanent centering. */
+.section-head { text-align: left; max-width: 620px; margin: 0 0 44px; }
+.section-head h2 { font-size: var(--fs-3xl); margin-bottom: 12px; }
+.section-head p  { font-size: var(--fs-md); line-height: 1.65; color: var(--muted); margin: 0; max-width: 56ch; }
+
+/* “Chip” icons ------------------------------------------------------------ */
+.icon-chip {
+  flex-shrink: 0; display: grid; place-items: center;
+  background: var(--chip); color: var(--brand);
+  border-radius: var(--r-md);
+}
+.icon-chip svg { color: var(--brand); }
+
+/* Buttons ------------------------------------------------------------------ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  min-height: 48px; padding: 12px 24px; border-radius: var(--r-sm); border: 1px solid transparent;
+  font-size: var(--fs-base); font-weight: 600; line-height: 1.25; font-family: inherit; cursor: pointer;
+  transition: background .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease), transform .12s var(--ease);
+}
+/* Press feedback: without it the UI does not acknowledge the click. It is the
+   detail that separates a crafted site from an assembled one, and there was
+   none (35 :hover and 0 :active in the whole CSS). */
+.btn:active { transform: scale(.97); }
+.btn svg { width: 18px; height: 18px; }
+.btn--primary { background: var(--brand); color: #fff; }
+.btn--primary:hover { background: var(--brand-dk); color: #fff; }
+.btn--accent  { background: var(--steel); color: #fff; }
+.btn--accent:hover { background: var(--brand); color: #fff; }
+.btn--wa { background: #0f7d3e; color: #fff; }
+.btn--wa:hover { background: #0c6a34; color: #fff; }
+.btn--lg { padding: 12px 24px; }
+.btn--block { width: 100%; }
+
+/* ==========================================================================
+   Top bar + header
+   ========================================================================== */
+
+/* Immersive header: transparent over the hero (at the very top) and solid
+   (frosted white) as soon as the page scrolls or the mobile menu opens. */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,0);
+  transition: background .2s var(--ease), -webkit-backdrop-filter .2s var(--ease), backdrop-filter .2s var(--ease);
+}
+/* No scrim: the header is fully transparent over the hero. Legibility relies
+   on the hero/page-hero's own scrim (dark on the left, where logo and nav are),
+   so no extra gradient is needed (it also looked like an odd strip at the top).
+   No bottom border when solid either: it looked like a white/light grey line. */
+.site-header.is-scrolled, html.menu-open .site-header {
+  background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+
+.site-header__inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-5); padding: 14px 24px; }
+/* The two logos (light/dark) crossfade with the SAME duration as the header
+   background (.3s). They used to swap with display:none/block (instant) while
+   the background took .3s: during that time the dark logo's letters showed on
+   a still transparent background, like a flash to black. The dark one is
+   absolutely positioned on top (does not affect the link width) and both fade
+   their opacity together with the background. */
+.brand { display: flex; align-items: center; gap: var(--sp-3); position: relative; }
+.brand img { height: 40px; width: auto; }
+.brand__dark { position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
+/* Light logo (white text) over the hero; dark when the header is solid.
+   The two images are NOT the same picture rescaled (238x72 vs 259x80, letters
+   with different stroke/position), so a simultaneous crossfade left a dark
+   shadow on curves like the R and O where they do not match pixel for pixel.
+   Instead, one fades out completely BEFORE the other starts to appear
+   (sequential fade, no overlap): two logos are never partially visible at
+   once, in either scroll direction. */
+.brand__light { opacity: 1; transition: opacity .15s ease .15s; }
+.brand__dark  { opacity: 0; transition: opacity .15s ease 0s; }
+.site-header.is-scrolled .brand__light, html.menu-open .site-header .brand__light { opacity: 0; transition-delay: 0s; }
+.site-header.is-scrolled .brand__dark, html.menu-open .site-header .brand__dark { opacity: 1; transition-delay: .15s; }
+
+.nav { display: flex; align-items: center; gap: var(--sp-6); font-size: var(--fs-base); font-weight: 400; }
+.nav > a, .nav__dd > a { color: rgba(255,255,255,.9); }
+.nav > a:hover, .nav a.is-active, .nav__dd > a:hover { color: #fff; }
+.nav > a.is-active, .nav__dd > a.is-active { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.site-header.is-scrolled .nav > a, .site-header.is-scrolled .nav__dd > a { color: #475569; }
+.site-header.is-scrolled .nav > a:hover, .site-header.is-scrolled .nav a.is-active, .site-header.is-scrolled .nav__dd > a:hover { color: var(--brand); }
+.nav__dd { position: relative; }
+.nav__dd > a { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.nav__dd > a svg { width: 15px; height: 15px; }
+.nav__menu { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: 14px; }
+.nav__dd:hover .nav__menu { display: block; }
+.nav__menu-inner {
+  width: 280px; background: #fff; border: 1px solid var(--line);
+  border-radius: var(--r-md); box-shadow: 0 18px 40px rgba(15,23,42,.14); padding: 8px;
+}
+.nav__menu-inner a {
+  display: flex; align-items: center; gap: var(--sp-3); padding: 11px 12px; border-radius: var(--r-sm);
+  color: var(--body); font-size: var(--fs-base); font-weight: 400;
+}
+.nav__menu-inner a:hover { background: var(--chip); color: var(--brand); }
+.nav__menu-inner svg { width: 18px; height: 18px; color: var(--brand); }
+
+.header-actions { display: flex; align-items: center; gap: var(--sp-3); }
+.hamburger {
+  display: none; place-items: center; width: 44px; height: 44px; border-radius: var(--r-sm);
+  border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.14); cursor: pointer;
+  transition: background var(--t), border-color var(--t);
+}
+.hamburger svg { width: 22px; height: 22px; color: #fff; }
+.site-header.is-scrolled .hamburger, html.menu-open .site-header .hamburger { background: var(--soft); border-color: #e2e8f0; }
+.site-header.is-scrolled .hamburger svg, html.menu-open .site-header .hamburger svg { color: var(--ink); }
+
+.mobile-menu { display: none; border-top: 1px solid var(--line); padding: 14px 20px 20px; background: #fff; }
+.mobile-menu.open { display: block; }
+/* With the hamburger menu open the body does NOT scroll; if the menu is taller
+   than the screen it scrolls internally. (Mobile only, where it is shown.) */
+@media (max-width: 767px) {
+  html.menu-open { overflow: hidden; }
+  .mobile-menu.open { max-height: calc(100vh - 66px); max-height: calc(100dvh - 66px); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+}
+
+/* ==========================================================================
+   Hero (home)
+   ========================================================================== */
+.hero {
+  position: relative; min-height: calc(88vh + var(--hdr)); display: flex; align-items: center;
+  overflow: hidden; background: var(--navy);
+  /* The hero slides under the transparent header; padding-top keeps the
+     content centered in the visible area (below the header). */
+  margin-top: calc(-1 * var(--hdr)); padding-top: var(--hdr);
+}
+/* On desktop/laptop the crop moves down so the head is not cut off.
+   Tablet and mobile stay as they are (see responsive rules). */
+.hero h1 { font-size: var(--fs-4xl); font-weight: 700; color: #fff; margin-bottom: 20px; }
+.hero h1 span { color: var(--brand-2); }
+
+/* ==========================================================================
+   Feature strip
+   ========================================================================== */
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-5); }
+
+/* ==========================================================================
+   Brands (static row, no marquee)
+   ========================================================================== */
+
+/* ==========================================================================
+   Quick diagnosis
+   ========================================================================== */
+/* The circled corner arrow duplicated the "Ver solución →" the card already has
+   at the bottom: two affordances for one action, and the top one was not even
+   a link. Removed; the explicit CTA does the job. */
+
+/* ==========================================================================
+   Commitment / About
+   ========================================================================== */
+/* The figure as typography, not a floating pill. It used to be a blue badge
+   over the photo (the catalogue "floating metric"); now it lives in the text
+   column, right after the claim it supports, and carries weight through size
+   rather than a coloured capsule. The 1px rule marks the shift from prose to
+   data. */
+
+/* ==========================================================================
+   Services grid (home)
+   ========================================================================== */
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-6); align-items: stretch; }
+
+/* Vertical service card (services page) */
+/* These cards used a large centered icon circle over the photo: the same
+   service looked different here than on the home (square chip on the left),
+   and the overlapping circle is a template trope. They now share the home
+   treatment (flush chip, left-aligned text) so both pages read as one site. */
+.svc-vcard {
+  display: block; position: relative; border-radius: var(--r-md);
+  border: 1px solid var(--line); background: #fff;
+  overflow: hidden; transition: border-color .18s var(--ease), box-shadow .18s var(--ease); text-align: left;
+}
+@media (hover: hover) { .svc-vcard:hover { border-color: #cdd9ea; box-shadow: var(--shadow-md); } }
+.svc-vcard__media { position: relative; aspect-ratio: 16/10; overflow: hidden; }
+.svc-vcard__media img { width: 100%; height: 100%; object-fit: cover; }
+.svc-vcard__icon {
+  position: relative; z-index: 2; width: 42px; height: 42px; margin: 22px 0 0 28px;
+  border-radius: var(--r-sm); display: grid; place-items: center; background: var(--chip);
+}
+.svc-vcard__icon svg { width: 21px; height: 21px; color: var(--brand); }
+.svc-vcard__body { padding: 14px 28px 30px; }
+.svc-vcard__body :is(h2, h3) { font-size: var(--fs-lg); margin-bottom: 12px; }
+.svc-vcard__body p { font-size: var(--fs-base); line-height: 1.65; color: var(--muted); margin: 0 0 20px; }
+.svc-vcard__more { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-base); font-weight: 700; color: var(--brand); }
+.svc-vcard__more svg { width: 16px; height: 16px; }
+
+/* ==========================================================================
+   Dark panel (quote preview + CTA banners)
+   ========================================================================== */
+.dark-panel {
+  position: relative; overflow: hidden; border-radius: var(--r-md);
+  background: var(--navy); box-shadow: 0 22px 54px rgba(15,25,73,.28);
+}
+.cta-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-6); flex-wrap: wrap;
+  padding: 40px 44px;
+}
+.cta-banner__text { min-width: 260px; flex: 1; }
+.cta-banner__text h2 { font-size: var(--fs-2xl); color: #fff; margin-bottom: 10px; }
+.cta-banner__text p { font-size: var(--fs-base); line-height: 1.6; color: #c3cee6; margin: 0; max-width: 560px; }
+
+/* ==========================================================================
+   About (image + text)
+   ========================================================================== */
+
+/* ==========================================================================
+   Process
+   ========================================================================== */
+/* At the vertical center of the numeral (measured: 65px), so the line really
+   connects the steps instead of crossing above them. Only visible in the gaps
+   between cards: cards are opaque and sit on top. */
+/* The number marks the step, not a gadget. There used to be a 92px blue
+   circle with an icon PLUS a numbered bubble on top: a lot of apparatus to say
+   "step 1". Now the large typographic numeral is the marker, and the dotted
+   line connects it to the next one. */
+/* The label repeated the truncated title ("RECEPCIÓN" over "Recepción y
+   Diagnóstico"): three labels for one step. The number and title remain,
+   which say it all. */
+
+/* ==========================================================================
+   Gallery
+   ========================================================================== */
+/* Filters start on the same left axis as the section heading, not centered:
+   a single reading column for the whole page. */
+/* Cards that are links also acknowledge the click, like buttons. */
+.diag-card:active, .svc-card:active, .svc-vcard:active, .g-item:active { transform: scale(.993); }
+
+/* ==========================================================================
+   Reviews
+   ========================================================================== */
+/* Deliberate exception to the site-wide left axis: the dark reviews band is an
+   interlude, a self-contained block. With the 920px grid pinned left there was
+   a big empty area on the right that read as a layout bug, not a decision.
+   Centered, the band works as a pause in the flow. The heading is centered
+   with it so it stays aligned with the content it titles. */
+
+/* ==========================================================================
+   FAQ
+   ========================================================================== */
+
+.faq-list { display: flex; flex-direction: column; gap: var(--sp-4); }
+.faq-item { border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; box-shadow: 0 4px 16px rgba(15,23,42,.04); overflow: hidden; }
+.faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: 18px 22px; background: transparent; border: none; cursor: pointer; text-align: left; font-family: inherit; }
+.faq-a { display: grid; grid-template-rows: minmax(0, 0fr); overflow: hidden; transition: grid-template-rows .2s var(--ease); }
+.faq-item.open .faq-a { grid-template-rows: minmax(0, 1fr); }
+.faq-a p { margin: 0; font-size: var(--fs-base); line-height: 1.65; color: var(--muted); }
+/* Simple FAQ variant (quote page) */
+
+/* ==========================================================================
+   Final CTA
+   ========================================================================== */
+
+/* ==========================================================================
+   Inner page header
+   ========================================================================== */
+.page-hero { position: relative; overflow: hidden; margin-top: calc(-1 * var(--hdr)); }
+.page-hero .wrap { position: relative; z-index: 1; padding: calc(80px + var(--hdr)) 24px 80px; }
+.page-hero h1 { font-size: var(--fs-4xl); font-weight: 700; color: #fff; margin-bottom: 14px; }
+.breadcrumb { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--fs-base); font-weight: 600; color: #cbd5e1; }
+.breadcrumb a { color: #cbd5e1; }
+.breadcrumb a:hover { color: var(--brand-2); }
+.breadcrumb svg { width: 16px; height: 16px; color: var(--brand-2); }
+.breadcrumb .current { color: var(--brand-2); }
+
+/* ==========================================================================
+   Contact
+   ========================================================================== */
+.contact-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: var(--sp-7); align-items: start; }
+/* Contact details as a list, not four identical cards. They are four facts
+   on one record (address, WhatsApp, email, hours), not four separate objects:
+   boxing each one was "card as default container". A 1px rule between rows
+   separates them without fragmenting the block and lets the eye read them in
+   one pass. */
+.contact-card { overflow-wrap: anywhere; }
+.contact-list { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--line); }
+.contact-card {
+  display: flex; align-items: flex-start; gap: var(--sp-4); padding: 18px 4px;
+  border-bottom: 1px solid var(--line); background: none;
+  transition: background-color .18s var(--ease);
+}
+a.contact-card:hover { background: #f6f9fd; }
+a.contact-card:active { background: #eef4fb; }
+.contact-card .icon-chip { width: 46px; height: 46px; border-radius: var(--r-sm); }
+.contact-card .icon-chip svg { width: 22px; height: 22px; }
+.contact-card b { display: block; font-size: var(--fs-base); color: var(--ink); margin-bottom: 3px; }
+.contact-card span { font-size: var(--fs-base); line-height: 1.5; color: var(--muted); }
+.contact-map { display: flex; flex-direction: column; gap: var(--sp-4); }
+.contact-map__frame { position: relative; width: 100%; aspect-ratio: 4/3; border-radius: var(--r-sm); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
+.contact-map__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* Service detail */
+.svc-layout { display: grid; grid-template-columns: 330px 1fr; gap: var(--sp-7); align-items: start; }
+/* WordPress: each service has its own page and the content is in the HTML,
+   so it no longer needs hiding until a script loads. */
+.svc-side { position: sticky; top: 100px; display: flex; flex-direction: column; gap: var(--sp-4); }
+.svc-side__box { border-radius: var(--r-md); border: 1px solid var(--line); background: #f8fbfe; box-shadow: var(--shadow-sm); padding: 28px 24px; }
+.svc-side__box h2 { font-size: var(--fs-lg); font-weight: 600; letter-spacing: -.01em; margin-bottom: 8px; }
+.svc-side__nav { display: flex; flex-direction: column; }
+.svc-side__nav a { display: flex; align-items: center; gap: var(--sp-3); padding: 14px; border-radius: var(--r-sm); font-size: var(--fs-base); font-weight: 600; color: #475569; transition: background .2s ease, color .2s ease; }
+/* The double chevrons were on all eight rows alike, so they said nothing:
+   they were texture. Now they only appear on the active service, where they
+   do inform ("you are here"). The icon goes from decorating to pointing. */
+.svc-side__nav a svg { display: none; width: 17px; height: 17px; color: var(--faint); }
+.svc-side__nav a.is-active svg { display: block; color: var(--brand); }
+.svc-side__nav a:hover { background: var(--chip); color: var(--brand); }
+.svc-side__nav a.is-active { background: rgba(109,143,214,.1); color: var(--brand); }
+/* First paint of the service: no transition. */
+html.sv-static [data-slug] { transition: none; }
+/* No box: it was a frame with border, shadow and 24px padding around a button
+   that is already a solid, high-contrast object. The frame added no
+   information and separated the button from the sidebar it belongs to. */
+.svc-detail h2 { font-size: var(--fs-2xl); margin-bottom: 18px; }
+.svc-detail__body { font-size: var(--fs-base); line-height: 1.6; color: var(--muted); margin: 0 0 30px; }
+.svc-detail__pics { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); margin-bottom: 34px; }
+.svc-detail__pic { position: relative; width: 100%; aspect-ratio: 4/3; border-radius: var(--r-sm); overflow: hidden; box-shadow: var(--shadow-sm); }
+.svc-detail__pic img { width: 100%; height: 100%; object-fit: cover; }
+.svc-detail h3 { font-size: var(--fs-xl); margin-bottom: 14px; }
+.svc-detail__intro { font-size: var(--fs-base); line-height: 1.6; color: var(--muted); margin: 0 0 22px; }
+.svc-checks { display: flex; flex-direction: column; gap: var(--sp-4); margin-bottom: 36px; }
+.svc-check { display: flex; align-items: flex-start; gap: var(--sp-3); font-size: var(--fs-base); line-height: 1.55; color: var(--body); font-weight: 400; }
+.svc-check .icon-chip { width: 26px; height: 26px; border-radius: var(--r-sm); flex-shrink: 0; }
+.svc-check .icon-chip svg { width: 16px; height: 16px; }
+.svc-note { display: flex; gap: var(--sp-4); align-items: flex-start; margin-top: 30px; padding: 20px 22px; border-radius: var(--r-md); border: 1px solid var(--line); background: #f8fbfe; }
+.svc-note .icon-chip { width: 40px; height: 40px; border-radius: var(--r-sm); flex-shrink: 0; }
+.svc-note .icon-chip svg { width: 20px; height: 20px; }
+.svc-note p { margin: 0; font-size: var(--fs-base); line-height: 1.6; color: var(--muted); }
+.svc-note strong { color: var(--ink); font-weight: 700; }
+
+/* Quote wizard */
+.quote-layout { display: grid; grid-template-columns: 1fr 350px; gap: var(--sp-6); align-items: start; }
+.wiz-box { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-md); padding: 36px 38px; }
+.wiz-progress { margin-bottom: 30px; }
+/* Reserve space while quote.js (defer) has not filled the wizard yet.
+   Avoids a jump on hard refresh: without it the containers are empty and
+   collapse, and the sidebar's blue box moves up into the summary's spot and
+   then back down. :empty stops applying as soon as JS inserts content, so
+   there is no extra gap. */
+#wiz-progress:empty { min-height: 89px; }
+#wiz-body:empty { min-height: 402px; }
+#wiz-summary:empty { min-height: 382px; }
+@media (max-width: 960px) {
+  #wiz-body:empty { min-height: 620px; }
+}
+@media (max-width: 520px) {
+  #wiz-body:empty { min-height: 764px; }
+}
+.wiz-progress__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.wiz-progress__step { font-size: var(--fs-2xs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--steel); }
+.wiz-progress__title { font-size: var(--fs-xs); font-weight: 700; color: var(--faint); }
+.wiz-progress__labels { display: flex; margin-top: 10px; }
+.wiz-progress__labels span { flex: 1; text-align: center; font-size: var(--fs-2xs); font-weight: 700; color: var(--faint); }
+.wiz-progress__labels span.filled { color: var(--brand); }
+.wiz-back { display: inline-flex; align-items: center; gap: var(--sp-2); padding: 8px 14px; margin-bottom: 18px; border-radius: var(--r-sm); border: 1px solid #e2e8f0; background: var(--soft); color: #475569; font-size: var(--fs-xs); font-weight: 700; cursor: pointer; font-family: inherit; }
+.wiz-back svg { width: 15px; height: 15px; }
+.wiz-pane h2 { font-size: var(--fs-xl); font-weight: 600; letter-spacing: -.01em; margin-bottom: 6px; }
+.wiz-pane > p:not(.wiz-note) { font-size: var(--fs-base); line-height: 1.6; color: var(--muted); margin: 0 0 26px; }
+.wiz-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-4); }
+.wiz-grid--sm { grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); }
+.wiz-grid--rows { grid-template-columns: repeat(2, 1fr); gap: var(--sp-4); }
+.wiz-opt {
+  display: flex; align-items: center; gap: var(--sp-4); position: relative; padding: 16px; border-radius: var(--r-sm);
+  cursor: pointer; border: 2px solid var(--line); background: #fff; transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.wiz-opt:hover { border-color: var(--brand-2); }
+.wiz-opt.on { border-color: var(--brand-2); background: rgba(109,143,214,.06); }
+.wiz-opt--big { flex-direction: column; align-items: flex-start; gap: var(--sp-4); padding: 24px 22px; border-radius: var(--r-md); }
+.wiz-opt--brand { justify-content: center; text-align: center; padding: 18px 12px; border-radius: var(--r-sm); }
+.wiz-opt__ic { display: grid; place-items: center; width: 42px; height: 42px; border-radius: var(--r-sm); background: #f1f5fb; }
+.wiz-opt--big .wiz-opt__ic { width: 52px; height: 52px; border-radius: var(--r-sm); }
+.wiz-opt__ic svg { width: 21px; height: 21px; color: var(--brand); }
+.wiz-opt--big .wiz-opt__ic svg { width: 26px; height: 26px; }
+.wiz-opt__label { font-size: var(--fs-base); font-weight: 700; color: var(--ink); }
+.wiz-opt--big .wiz-opt__label { font-size: var(--fs-md); }
+.wiz-opt__check { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--brand-2); }
+.wiz-opt__check svg { width: 14px; height: 14px; color: #fff; }
+.wiz-field { width: 100%; padding: 16px 18px; border-radius: var(--r-sm); border: 1.5px solid #e2e8f0; background: var(--soft); font-size: var(--fs-base); color: var(--ink); font-family: inherit; }
+.wiz-field:focus { outline: none; border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(109,143,214,.15); }
+.wiz-label { display: block; font-size: var(--fs-xs); font-weight: 700; color: var(--ink); margin-bottom: 9px; }
+.wiz-btn { margin-top: 26px; display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-3); width: 100%; padding: 17px; border: none; border-radius: var(--r-sm); background: var(--brand); color: #fff; font-size: var(--fs-base); font-weight: 700; cursor: pointer; font-family: inherit; }
+.wiz-btn:hover { background: var(--brand-dk); }
+.wiz-btn svg { width: 18px; height: 18px; }
+.wiz-skip { margin-top: 12px; display: block; width: 100%; padding: 12px; border: none; border-radius: var(--r-sm); background: transparent; color: var(--muted); font-size: var(--fs-base); font-weight: 600; cursor: pointer; font-family: inherit; }
+.wiz-result { border-radius: var(--r-md); border: 1px solid var(--line); overflow: hidden; box-shadow: var(--shadow-md); }
+.wiz-result__price { background: var(--navy); padding: 36px 32px; color: #fff; container-type: inline-size; }
+.wiz-result__price small { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--on-dark-3); }
+.wiz-result__price-row { display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap; margin-top: 16px; }
+/* The range always stays on one line: "$140.000 – $275.000" measures ~10.5
+   times the font size, so 9cqi fits any card width. */
+.wiz-result__price-row b { font-size: clamp(16px, 9cqi, 32px); font-weight: 700; white-space: nowrap; }
+/* On small phones, less side margin so the number can be bigger. */
+@media (max-width: 400px) { .wiz-result__price { padding: 32px 24px; } }
+.wiz-result__price-row svg { width: 22px; height: 22px; color: var(--brand-2); }
+.wiz-result__metrics { display: grid; grid-template-columns: repeat(3, 1fr); background: #fff; }
+.wiz-metric { padding: 22px; border-right: 1px solid #eef2f7; }
+.wiz-metric:last-child { border-right: none; }
+.wiz-metric__label { display: flex; align-items: center; gap: var(--sp-2); color: var(--muted); font-size: var(--fs-xs); font-weight: 700; margin-bottom: 8px; }
+.wiz-metric__label svg { width: 16px; height: 16px; color: var(--brand-2); }
+.wiz-metric b { font-size: var(--fs-lg); color: var(--ink); }
+.wiz-note { font-size: var(--fs-base); line-height: 1.6; color: var(--muted); margin: 24px 0 28px; display: flex; align-items: flex-start; gap: var(--sp-2); }
+.wiz-note svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 3px; }
+.wiz-note strong { color: var(--ink); font-weight: 700; }
+/* The tier note sits flush with the "valor orientativo" note, as one block */
+.wiz-note--tier { margin-bottom: 0; }
+.wiz-note--tier svg { color: var(--brand-2); }
+.wiz-note--tier + .wiz-caveat, .wiz-note--tier + .wiz-note { margin-top: 12px; }
+/* Note specific to the chosen reason: weighs more than the generic note below
+   because it qualifies the price the customer just saw. */
+.wiz-caveat {
+  display: flex; align-items: flex-start; gap: var(--sp-3);
+  margin: 18px 0 0; padding: 16px 18px;
+  border-radius: var(--r-md); background: var(--chip);
+}
+.wiz-caveat svg { width: 19px; height: 19px; flex-shrink: 0; margin-top: 1px; color: var(--brand); }
+.wiz-caveat p { margin: 0; font-size: var(--fs-base); line-height: 1.6; color: var(--body); }
+/* Details already collected, shown in the WhatsApp step for "Otro problema". */
+.wiz-known { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 22px 0 0; }
+.wiz-known__row {
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  padding: 10px 14px; background: var(--soft);
+}
+.wiz-known__row small { display: block; font-size: var(--fs-2xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); margin-bottom: 2px; }
+.wiz-known__row b { font-size: var(--fs-base); color: var(--ink); }
+/* Same green as the rest of the site (.btn--wa): darkens on hover, does not
+   lighten. It used #1fb959 and was the only WhatsApp button that brightened. */
+.wiz-btn--wa { background: #0f7d3e; }
+.wiz-btn--wa:hover { background: #0c6a34; }
+.quote-aside { position: sticky; top: 100px; display: flex; flex-direction: column; gap: var(--sp-4); }
+.quote-summary { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 26px; box-shadow: var(--shadow-sm); }
+.quote-summary h3 { font-size: var(--fs-base); margin-bottom: 18px; }
+.quote-summary__list { display: flex; flex-direction: column; gap: var(--sp-4); }
+.quote-summary__row { display: flex; align-items: flex-start; gap: var(--sp-3); }
+.quote-summary__row svg { width: 19px; height: 19px; flex-shrink: 0; margin-top: 1px; }
+.quote-summary__row small { display: block; font-size: var(--fs-2xs); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--faint); }
+.quote-summary__row b { font-size: var(--fs-base); line-height: 1.35; color: var(--ink); }
+.quote-summary__rule { height: 1px; background: #eef2f7; margin: 20px 0 16px; }
+.quote-summary__pct { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; font-size: var(--fs-xs); font-weight: 700; color: var(--muted); }
+.quote-summary__pct b { font-size: var(--fs-base); color: var(--brand); }
+.quote-secure { display: flex; align-items: flex-start; gap: var(--sp-3); background: var(--navy); border-radius: var(--r-md); padding: 20px 22px; }
+.quote-secure__ic { flex-shrink: 0; display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--r-sm); background: rgba(109,143,214,.18); }
+.quote-secure__ic svg { width: 19px; height: 19px; color: var(--brand-2); }
+.quote-secure b { font-size: var(--fs-base); color: #fff; display: block; margin-bottom: 3px; }
+/* The text is a block: inline, a small-font span takes the block's line
+   height (16px) and ends up with excess leading. */
+.quote-secure div > span { display: block; font-size: var(--fs-xs); line-height: 1.5; color: #c3cee3; }
+.quote-help { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 22px; box-shadow: var(--shadow-sm); }
+.quote-help b { font-size: var(--fs-base); color: var(--ink); display: block; margin-bottom: 4px; }
+.quote-help p { font-size: var(--fs-xs); line-height: 1.5; color: var(--muted); margin: 0 0 15px; }
+
+/* ==========================================================================
+   Footer + floating WhatsApp button
+   ========================================================================== */
+.site-footer { background: var(--navy); }
+.site-footer__grid { display: grid; grid-template-columns: 1.5fr .9fr 1.15fr 1fr; gap: var(--sp-7); padding: 52px 24px 34px; }
+.site-footer img { height: 36px; width: auto; }
+.site-footer__about { font-size: var(--fs-base); line-height: 1.6; color: #b4c2d6; margin: 16px 0 0; max-width: 280px; }
+.site-footer__title { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #cbd5e1; margin-bottom: 16px; }
+.site-footer__links { display: flex; flex-direction: column; gap: var(--sp-3); font-size: var(--fs-base); }
+.site-footer__links a { color: #b4c2d6; }
+.site-footer__links a:hover { color: var(--brand-2); }
+.site-footer__hours { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-base); color: #b4c2d6; margin-bottom: 10px; }
+.site-footer__hours svg { width: 16px; height: 16px; color: var(--brand-2); }
+.site-footer__social { display: flex; gap: var(--sp-3); margin-top: 8px; }
+.site-footer__social a { width: 40px; height: 40px; border-radius: var(--r-sm); display: grid; place-items: center; border: 1px solid rgba(51,65,85,.9); background: rgba(15,23,42,.6); }
+.site-footer__social a:hover { border-color: var(--brand-2); background: rgba(109,143,214,.12); }
+.site-footer__bar { border-top: 1px solid rgba(30,41,59,.7); padding: 20px 24px; text-align: center; font-size: var(--fs-xs); color: #b4c2d6; }
+
+.wa-fab { color: #fff; position: fixed; right: 22px; bottom: 22px; z-index: 70; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #0f7d3e; box-shadow: 0 6px 16px -4px rgba(15,23,42,.3); transition: background .18s ease; }
+.wa-fab:hover { background: #0c6a34; }
+.wa-fab svg { width: 28px; height: 28px; }
+
+/* Opacity-only reveal (no translateY): no vertical movement on appear, so it
+   does not look like it bounces on load. */
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (min-width: 1024px) { .mobile-menu { display: none !important; } }
+/* WhatsApp: floating bubble at every size (phone tweaks at the end). */
+.wa-fab__label { display: none; }
+/* Tablet (768-1023px): with the "Condiciones" link the desktop menu no longer
+   fits on one line and the quote button wrapped. The hamburger is used there,
+   as on phones. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nav, .header-actions .btn { display: none; }
+  .hamburger { display: grid; }
+  html.menu-open { overflow: hidden; }
+  .mobile-menu.open { max-height: calc(100vh - 66px); max-height: calc(100dvh - 66px); overflow-y: auto; }
+}
+@media (max-width: 1023px) {
+  .reviews, .svc-grid, .diag, .gallery { grid-template-columns: repeat(2, 1fr); }
+  .features { grid-template-columns: repeat(3, 1fr); }
+  /* On tablet and mobile the subject (on the right of the photo) stays on the
+     right and the title on the left. */
+  /* The title spans almost the full width and runs over the photo: the scrim
+     must extend further right than on desktop. */
+}
+@media (max-width: 767px) {
+  .wrap { padding-left: 16px; padding-right: 16px; }
+  .section, .section--tight { padding-top: 46px; padding-bottom: 46px; }
+  .topbar, .nav, .header-actions .btn { display: none; }
+  .hamburger { display: grid; }
+  .hero { min-height: 0; }
+  /* Mobile only: the photo no longer stretches to the full hero height (~1000px,
+     a giant face). It keeps its natural ratio at the top, fades into the blue
+     background and the text starts right below. */
+  /* h1s already shrink via clamp(): no overrides or !important. */
+  .features, .svc-grid, .diag, .gallery, .reviews { grid-template-columns: 1fr; }
+  .site-footer__grid { grid-template-columns: 1fr; gap: var(--sp-6); }
+  .cta-banner { padding: 32px 24px; }
+  .page-hero .wrap { padding: calc(60px + var(--hdr)) 24px 60px; }
+}
+@media (max-width: 960px) {
+  .svc-layout { grid-template-columns: 1fr; }
+  .svc-side { position: static; order: 2; }
+  .quote-layout { grid-template-columns: 1fr; }
+  .quote-aside { position: static; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+}
+@media (max-width: 767px) {
+  .svc-detail__pics { grid-template-columns: 1fr; }
+  .wiz-result__metrics { grid-template-columns: 1fr; }
+  .wiz-metric { border-right: none; border-bottom: 1px solid #eef2f7; }
+  .wiz-box { padding: 26px 20px; }
+  .cta-banner { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 520px) {
+  .wiz-grid, .wiz-grid--rows, .wiz-grid--sm { grid-template-columns: 1fr; }
+}
+/* Galaxy Tab S4 (~712px wide): dedicated hero crop for that specific size. */
+
+/* ==========================================================================
+   Works (works page)
+   ========================================================================== */
+/* Filters: same language as the home gallery filters, so the page does not
+   feel like another site. */
+.works-filters { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-bottom: 30px; }
+.works-filter {
+  padding: 10px 20px; border-radius: var(--r-sm); border: 1px solid #e2e8f0;
+  background: #fff; color: #475569; font-weight: 600; font-size: var(--fs-base);
+  cursor: pointer; font-family: inherit;
+  transition: border-color .18s var(--ease), background .18s var(--ease), color .18s var(--ease), transform .12s var(--ease);
+}
+.works-filter.is-active { border-color: var(--brand); background: var(--brand); color: #fff; }
+.works-filter:active { transform: scale(.975); }
+
+/* Masonry: photos keep their real ratio and the uneven heights break the
+   grid. The originals are all portrait; the ratios are chosen photo by photo
+   so the page has rhythm instead of twelve equal rows.
+   The works page uses .works--js: real columns built by works.js, because with
+   CSS columns the browser rebalances everything when filtering, and in Safari
+   photos flew across the screen and snapped into place at the end of the
+   animation. */
+.works { columns: 3; column-gap: var(--sp-3); }
+.works--js { columns: auto; display: flex; align-items: flex-start; gap: var(--sp-3); }
+.works__col { flex: 1 1 0; min-width: 0; }
+.works-empty { color: var(--faint); font-size: var(--fs-base); margin: 0; }
+
+/* No card: no border, shadow or caption. The photograph is the content; any
+   frame around it would turn it into just another component. */
+.works .work {
+  display: block; width: 100%; padding: 0; margin: 0 0 var(--sp-3);
+  border: 0; background: none; cursor: pointer; font: inherit;
+  border-radius: var(--r-sm); overflow: hidden;
+  break-inside: avoid; -webkit-column-break-inside: avoid;
+}
+/* opacity is reserved for the fade-in on load (over the gap's background
+   colour); hover darkens with brightness so it does not override it. */
+.works .work img {
+  display: block; width: 100%; height: auto;
+  transition: opacity .45s var(--ease), filter .2s var(--ease);
+}
+.works .work img.is-loading { opacity: 0; }
+.works .work img.is-instant { transition: filter .2s var(--ease); }   /* came from cache */
+@media (hover: hover) and (pointer: fine) {
+  .works .work:hover img { filter: brightness(.88); }
+}
+.works .work:active img { filter: brightness(.8); }
+/* Magnifier visible on hover or Tab focus: the "can zoom" cue lives on the
+   photo; the cursor is the hand, like any other click. */
+.works--js .work { position: relative; }
+.works--js .work::after {
+  content: ""; position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(15, 25, 73, .72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3M11 8v6M8 11h6'/%3E%3C/svg%3E") center / 18px no-repeat;
+  opacity: 0; transform: scale(.9); pointer-events: none;
+  transition: opacity .15s ease, transform .15s ease;
+}
+@media (hover: hover) {
+  .works--js .work:hover::after { opacity: 1; transform: none; }
+}
+.works--js .work:focus-visible::after { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .works--js .work::after { transition: none; } }
+
+/* Image viewer ------------------------------------------------------------- */
+html.lb-open, html.lb-open body { overflow: hidden; }
+.lb {
+  position: fixed; inset: 0; z-index: 90;
+  display: grid; place-items: center; padding: 22px;
+  background: rgba(8, 13, 38, .93);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  opacity: 0; transition: opacity .2s var(--ease);
+}
+.lb.is-open { opacity: 1; }
+/* Essential: the `display: grid` above overrides the display:none the browser
+   gives [hidden], so without this the closed viewer still covers the whole
+   page (invisible, but intercepting every click). */
+.lb[hidden] { display: none; }
+/* While fading out on close it must not cover the gallery: otherwise there is
+   no pointer cursor over the photos for that instant and clicks hit the viewer. */
+.lb:not(.is-open) { pointer-events: none; transition-duration: .15s; }
+.lb:not(.is-open) .lb__img { transition-duration: .15s; }
+.lb__figure { margin: 0; display: grid; place-items: center; gap: var(--sp-3); max-width: 100%; }
+/* On desktop the photo leaves 85px free on each side: the arrows live there,
+   so they never sit on top of the image. */
+.lb__img {
+  display: block; max-width: min(1200px, calc(100vw - 170px)); max-height: 80vh;
+  width: auto; height: auto; border-radius: var(--r-sm);
+  transform: scale(.97); transition: transform .2s var(--ease);
+}
+.lb.is-open .lb__img { transform: scale(1); }
+.lb__cap {
+  display: flex; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap;
+  justify-content: center; text-align: center;
+  font-size: var(--fs-base); color: #cbd5e1;
+}
+.lb__count { color: #8fa6d6; font-variant-numeric: tabular-nums; }
+.lb__close, .lb__nav {
+  position: absolute; display: grid; place-items: center;
+  width: 46px; height: 46px; border-radius: 50%;
+  /* Dark background, not translucent white: the buttons sit on the photo and
+     with a light veil they vanished over any light image. */
+  border: 1px solid rgba(255,255,255,.18); background: rgba(8,13,38,.55);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  color: #fff; cursor: pointer; font-family: inherit;
+  transition: background .18s var(--ease), transform .12s var(--ease);
+  /* The image has a transform (entry animation), which paints it above the
+     buttons that come earlier in the HTML. z-index lifts them. */
+  z-index: 2;
+}
+.lb__close:hover, .lb__nav:hover { background: rgba(8,13,38,.8); }
+.lb__close:active, .lb__nav:active { transform: scale(.94); }
+.lb__close svg, .lb__nav svg { width: 22px; height: 22px; }
+.lb__close { top: 18px; right: 18px; }
+.lb__nav--prev { left: 18px; top: 50%; transform: translateY(-50%); }
+.lb__nav--next { right: 18px; top: 50%; transform: translateY(-50%); }
+.lb__nav--prev:active { transform: translateY(-50%) scale(.94); }
+.lb__nav--next:active { transform: translateY(-50%) scale(.94); }
+.lb :focus-visible { outline-color: var(--accent-hi); }
+
+@media (max-width: 960px) {
+  .works { columns: 2; }
+  /* Tablet and mobile: no room for side arrows without covering the photo, so
+     they move to a bottom bar, level with the title and within thumb reach.
+     The photo uses the full width and stays clear. */
+  .lb { padding: 64px 16px 92px; }
+  .lb__img { max-width: 100%; max-height: calc(100vh - 210px); max-height: calc(100dvh - 210px); }
+  .lb__nav { top: auto; bottom: 22px; transform: none; }
+  .lb__nav--prev { left: 16px; }
+  .lb__nav--next { right: 16px; }
+  .lb__nav--prev:active, .lb__nav--next:active { transform: scale(.94); }
+  /* The title moves to the same bar, centered between the two arrows. */
+  .lb__cap {
+    position: absolute; left: 76px; right: 76px; bottom: 22px; min-height: 46px;
+    align-items: center; align-content: center; gap: 2px var(--sp-2); line-height: 1.3;
+  }
+}
+@media (max-width: 560px) {
+  .works { column-gap: var(--sp-2); }
+  .works--js { gap: var(--sp-2); }
+  .works .work { margin-bottom: var(--sp-2); }
+  .lb { padding: 58px 12px 88px; }
+  .lb__close { top: 10px; right: 10px; }
+  .lb__nav { width: 44px; height: 44px; bottom: 20px; }
+  .lb__nav--prev { left: 12px; }
+  .lb__nav--next { right: 12px; }
+  .lb__cap { left: 64px; right: 64px; bottom: 20px; min-height: 44px; font-size: var(--fs-xs); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb, .lb__img, .works .work img { transition: none; }
+  .lb__img { transform: none; }
+}
+
+/* The home selection: same photo treatment as the full page, in four columns
+   so the eight photos fit in a compact band. */
+.works--home { columns: 4; }
+.works--home .work { cursor: pointer; }
+
+/* ==========================================================================
+   Service terms (dialog opened by "Condiciones" in the header, mobile menu and
+   footer; site.js builds the content)
+   Not a legal page: it is what the customer signs on the service order when
+   leaving a device, presented as a short sheet that reads in a minute.
+   ========================================================================== */
+html.terms-open { overflow: hidden; }
+.terms {
+  width: min(640px, calc(100% - 32px));
+  max-height: min(86vh, 780px); max-height: min(86dvh, 780px);
+  margin: auto; padding: 0; border: 0; border-radius: 16px;
+  background: #fff; color: var(--body);
+  box-shadow: 0 30px 80px -20px rgba(8, 13, 38, .45);
+  overflow: hidden;
+  opacity: 0; transform: translateY(10px) scale(.985);
+  transition: opacity .2s var(--ease), transform .2s var(--ease);
+}
+.terms[open] { display: flex; flex-direction: column; }
+.terms.is-open { opacity: 1; transform: none; }
+.terms:not(.is-open), .terms:not(.is-open)::backdrop { transition-duration: .15s; }
+.terms::backdrop {
+  background: rgba(8, 13, 38, .6);
+  opacity: 0; transition: opacity .2s var(--ease);
+}
+.terms.is-open::backdrop { opacity: 1; }
+
+.terms__body { overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-7) var(--sp-7) var(--sp-4); }
+.terms__body h2 { color: var(--ink); font-size: var(--fs-2xl); margin: 0 0 var(--sp-3); padding-right: var(--sp-7); }
+.terms__lead { font-size: var(--fs-base); line-height: 1.65; color: var(--muted); margin: 0; max-width: 52ch; }
+
+.terms__list { list-style: none; margin: var(--sp-5) 0 0; padding: 0; }
+.terms__list li {
+  display: grid; grid-template-columns: 30px 1fr; gap: var(--sp-4);
+  padding: var(--sp-5) 0; border-top: 1px solid var(--line);
+}
+/* The numeral as marker, same as "Cómo trabajamos" on the home. */
+.terms__num {
+  font-size: var(--fs-xl); font-weight: 700; line-height: 1; letter-spacing: -.02em;
+  color: var(--brand); font-variant-numeric: tabular-nums;
+}
+.terms__list h3 { font-size: var(--fs-base); color: var(--ink); margin: 0 0 6px; }
+.terms__list p { font-size: var(--fs-base); line-height: 1.65; color: var(--muted); margin: 0; }
+
+.terms__foot {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-7) var(--sp-5); border-top: 1px solid var(--line);
+  background: var(--soft);
+}
+.terms__note { font-size: var(--fs-xs); line-height: 1.5; color: var(--faint); margin: 0; }
+.terms__note a { color: var(--brand); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.terms__foot .btn { flex-shrink: 0; }
+
+.terms__close {
+  position: absolute; top: 14px; right: 14px;
+  display: grid; place-items: center; width: 40px; height: 40px;
+  border: 0; border-radius: 50%; background: #fff; color: var(--muted);
+  cursor: pointer; transition: background .15s var(--ease), color .15s var(--ease), transform .12s var(--ease);
+}
+.terms__close:hover { background: var(--soft); color: var(--ink); }
+.terms__close:active { transform: scale(.94); }
+/* The title gets focus on open (read by screen readers): no outline. */
+.terms__body h2:focus { outline: none; }
+.terms__close svg { width: 20px; height: 20px; }
+
+/* Tablet and phone: the text scrolls inside the sheet, so the X sits in its
+   own white strip at the top (outside the scrolling area): content never
+   passes under it or gets covered. */
+@media (max-width: 1023px) {
+  .terms__close { position: relative; top: auto; right: auto; flex: none; align-self: flex-end; margin: 8px 8px 0 0; width: 44px; height: 44px; }
+  .terms__body { padding-top: 0; }
+  .terms__body h2 { padding-right: 0; }
+}
+@media (max-width: 560px) {
+  .terms { width: calc(100% - 24px); max-height: 90vh; max-height: 90dvh; }
+  .terms__body { padding: 0 var(--sp-5) var(--sp-3); }
+  .terms__list li { grid-template-columns: 24px 1fr; gap: var(--sp-3); }
+  .terms__foot { flex-direction: column; align-items: stretch; padding: var(--sp-4) var(--sp-5); }
+  .terms__foot .btn { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .terms, .terms::backdrop { transition: none; transform: none; }
+}
+
+/* ==========================================================================
+   Shared system: tokens, buttons, header, footer and FAQ from DESIGN.md.
+   Applies to every page (body.site).
+   ========================================================================== */
+.site {
+  --c-primary: #1b2f7b;
+  --c-primary-hover: #16265f;
+  --c-action: #274690;
+  --c-action-hover: #1b2f7b;
+  --c-navy: #0f1949;
+  --c-accent: #6d8fd6;
+  --c-surface: #fff;
+  --c-subtle: #f3f6fa;
+  --c-text: #0f172a;
+  --c-body: #334155;
+  --c-secondary: #4f5d75;
+  --c-meta: #5f6d84;
+  --c-inverse: #fff;
+  --c-inverse-2: #c9d4e8;
+  --c-border: #e2e8f0;
+  --c-border-control: #5f6d84;
+  --c-border-dark: rgba(219, 228, 238, .24);
+  --c-selected: #eef2f9;
+  --c-wa: #0f7d3e;
+  --c-wa-hover: #0c6a34;
+  --c-rating: var(--star);
+  --c-focus: #1b2f7b;
+  --c-focus-inverse: var(--accent-hi);
+  --r-control: 8px;
+  --r-card: 12px;
+  --r-overlay: 16px;
+  --section: 72px;
+  --gutter: 24px;
+  --t: .18s cubic-bezier(.2, .7, .2, 1);
+  font-size: 16px; line-height: 1.6; color: var(--c-body);
+  /* The body is navy and the content white: on iPhone (Safari and Chrome) the
+     pull-down bounce and the status bar take the body colour. This way navy
+     shows, continuing the hero, instead of a white gap. */
+  background: var(--c-navy);
+}
+.site main { background: var(--c-surface); }
+.site ::selection { background: var(--c-primary); color: #fff; }
+.site .wrap { max-width: 1200px; padding-inline: var(--gutter); }
+
+/* Visible, consistent focus; on navy it uses the light variant */
+.site :focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; border-radius: 4px; }
+.site .site-footer :focus-visible { outline-color: var(--c-focus-inverse); }
+
+.h-skip {
+  position: absolute; left: 16px; top: -80px; z-index: 100;
+  padding: 12px 16px; border-radius: 8px; background: #1b2f7b; color: #fff; font-weight: 600;
+}
+.h-skip:focus { top: 8px; }
+
+/* Buttons ------------------------------------------------------------------ */
+.site .btn {
+  min-height: 48px; padding: 12px 24px; border-radius: var(--r-control);
+  font-size: 16px; font-weight: 600; line-height: 1.25; text-align: center;
+  border: 1px solid transparent; box-shadow: none;
+  transition: background var(--t), border-color var(--t), color var(--t), transform .12s var(--ease);
+}
+.site .btn:active { transform: scale(.97); }
+.site .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+.site :is(.btn--primary, .btn--on-dark, .btn--accent, .wiz-btn) { background: var(--c-action); border-color: transparent; color: #fff; }
+.site :is(.btn--primary, .btn--on-dark, .btn--accent, .wiz-btn):hover { background: var(--c-action-hover); color: #fff; }
+.site :is(.btn--secondary, .btn--outline, .wiz-restart) { background: var(--c-surface); border: 1px solid var(--c-action-hover); color: var(--c-action-hover); }
+.site :is(.btn--secondary, .btn--outline, .wiz-restart):hover { background: var(--c-selected); border-color: var(--c-action-hover); color: var(--c-action-hover); }
+.site .btn--wa { background: var(--c-wa); color: #fff; }
+.site .btn--wa:hover { background: var(--c-wa-hover); }
+/* WhatsApp as secondary action: keeps the green without competing with the primary */
+.site .btn--on-dark-outline { background: transparent; border-color: var(--c-inverse-2); color: #fff; }
+.site .btn--on-dark-outline:hover { background: #fff; color: var(--c-navy); }
+
+/* 1. Header: fixed and transparent over the hero; turns white on scroll
+      (site.js adds .is-scrolled). Being fixed it takes no height and the hero
+      starts at the very top, without measuring the header. */
+.site .site-header {
+  position: fixed; inset: 0 0 auto; z-index: 60;
+  background: rgba(15, 25, 73, .01); border-bottom: 1px solid rgba(255, 255, 255, .16);
+  box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+  /* Background changes without transition: Safari on iOS 26 paints the notch
+     bar with the header background, and if it reads it mid-animation it stays
+     an in-between tone (bluish grey) until reload. */
+  transition: border-color .2s ease;
+}
+.site .site-header.is-scrolled,
+html.menu-open .site .site-header { background: var(--c-surface); border-bottom-color: var(--c-border); }
+.site .site-header__inner { min-height: 80px; padding-block: 0; gap: var(--gutter); }
+.site .brand { flex: none; width: 132px; height: 40px; }
+.site .brand img { width: 132px; height: 40px; object-fit: contain; object-position: left center; }
+/* No animation on load or reload; the scroll one stays intact */
+.site-header.no-anim, .site-header.no-anim * { transition: none !important; }
+.site .site-header .nav { gap: 28px; font-size: 16px; font-weight: 400; }
+/* Desktop: fixed columns. With HTML streaming in, the browser paints a partial
+   header; this way logo, nav and button do not move as they arrive. */
+@media (min-width: 1024px) {
+  .site .site-header__inner { display: grid; grid-template-columns: 132px minmax(0, 1fr) 200px; }
+  .site .site-header .nav { width: 490px; justify-self: center; justify-content: flex-start; }
+  .site .header-actions { justify-self: end; }
+  .site .h-header-cta { white-space: nowrap; }
+}
+.site .site-header .nav > a,
+.site .site-header .nav__dd > a { color: #fff; transition: color .2s ease; }
+.site .site-header .nav > a:hover,
+.site .site-header .nav__dd > a:hover,
+.site .site-header .nav > a.is-active { color: var(--c-focus-inverse); }
+.site .site-header .nav > a.is-active {
+  font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px;
+}
+.site .site-header.is-scrolled .nav > a,
+.site .site-header.is-scrolled .nav__dd > a { color: var(--c-body); }
+.site .site-header.is-scrolled .nav > a:hover,
+.site .site-header.is-scrolled .nav__dd > a:hover,
+.site .site-header.is-scrolled .nav > a.is-active { color: var(--c-primary); }
+html:not(.menu-open) .site .site-header:not(.is-scrolled) :focus-visible { outline-color: var(--c-focus-inverse); }
+.site .nav__dd { display: flex; align-items: center; gap: 2px; }
+/* "Servicios" and its arrow are a single link. The menu depends only on hover
+   or Tab focus: there is no state that stays on. */
+.site .nav__dd > a { min-height: 44px; }
+.h-dd-chev { width: 16px; height: 16px; flex-shrink: 0; transition: transform var(--t); }
+@media (hover: hover) {
+  .nav__dd:hover .h-dd-chev { transform: rotate(180deg); }
+  .site .nav__dd:hover .nav__menu { left: 50%; }
+}
+.nav__dd:has(:focus-visible) .h-dd-chev { transform: rotate(180deg); }
+/* When closed it stays rendered, off-screen: with display:none focus was lost
+   when tabbing from "Servicios" to the first item. */
+.site .nav__menu { display: block; left: -9999px; }
+.site .nav__dd:has(:focus-visible) .nav__menu { left: 50%; }
+/* Touch: opened by tap (site.js) and adds the link to the overview page */
+.site .nav__dd.is-open .nav__menu { left: 50%; }
+.nav__dd.is-open .h-dd-chev { transform: rotate(180deg); }
+.site .nav__menu-inner a.nav__menu-all { display: none; }
+@media (hover: none) {
+  .site .nav__menu-inner a.nav__menu-all { display: flex; font-weight: 600; color: var(--c-primary); border-bottom: 1px solid var(--c-border); border-radius: var(--r-control) var(--r-control) 0 0; margin-bottom: 4px; }
+  .nav__dd.is-open .nav__menu-inner { animation: h-menu-in .2s cubic-bezier(.22, .61, .36, 1); }
+}
+@keyframes h-menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.site .nav__menu-inner {
+  border: 1px solid var(--c-border); border-radius: var(--r-card); padding: 8px;
+  box-shadow: 0 18px 40px -12px rgba(15, 23, 42, .18); width: 260px;
+}
+.site .nav__menu-inner a { padding: 10px 12px; font-size: 16px; border-radius: var(--r-control); color: var(--c-body); }
+.site .nav__menu-inner a:hover { background: var(--c-selected); color: var(--c-primary); }
+
+.site .site-header .hamburger,
+.site .site-header.is-scrolled .hamburger,
+html.menu-open .site .site-header .hamburger {
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+  width: auto; height: 44px; padding: 0 12px; gap: 8px; align-items: center;
+  grid-auto-flow: column; background: var(--c-surface); color: var(--c-text);
+  border: 1px solid var(--c-border-control); border-radius: var(--r-control);
+  font-size: 16px; font-weight: 600; line-height: 1;
+}
+.site .site-header .hamburger svg { color: currentColor; width: 20px; height: 20px; }
+html:not(.menu-open) .site .site-header:not(.is-scrolled) .hamburger { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .7); }
+.site .mobile-menu { padding: 12px 20px 20px; border-top: 1px solid var(--c-border); }
+.site .mobile-menu.open { max-height: calc(100vh - 73px); max-height: calc(100dvh - 73px); overflow-y: auto; }
+
+/* 15. Footer */
+.site .site-footer { background: var(--c-navy); border-top: 1px solid var(--c-border-dark); }
+.site .site-footer__grid { padding-block: 48px 40px; }
+.site .site-footer__about { font-size: 14px; color: var(--c-inverse-2); max-width: 34ch; }
+.site .site-footer__title { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #fff; margin-bottom: 12px; }
+.site .site-footer__links a { font-size: 14px; color: var(--c-inverse-2); padding-block: 3px; display: inline-block; }
+.site .site-footer__links a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.site .site-footer__hours { font-size: 14px; color: var(--c-inverse-2); }
+.site .site-footer__hours svg { color: var(--c-inverse-2); }
+.site .site-footer__social a { width: 44px; height: 44px; display: grid; place-items: center; background: transparent; border: 1px solid var(--c-border-dark); border-radius: var(--r-control); color: #fff; opacity: 1; }
+.site .site-footer__social a:hover { background: rgba(255, 255, 255, .1); }
+.site .site-footer__social svg { stroke: currentColor; }
+.site .site-footer__social svg[fill="currentColor"] { stroke: none; }
+.site .site-footer__bar { font-size: 14px; color: var(--c-inverse-2); border-top: 1px solid var(--c-border-dark); }
+
+/* Floating WhatsApp: hidden where a WhatsApp button is already in view */
+.site .wa-fab { transition: opacity var(--t), visibility var(--t), background var(--t); }
+.site .wa-fab.is-hidden { opacity: 0; visibility: hidden; }
+/* Initial state without animation (initFab removes the class after the first
+   check): no transition runs while the page loads. */
+.site .wa-fab.no-anim { transition: none; }
+/* Without JavaScript nothing decides when to show it: always visible. */
+html:not(.js) .site .wa-fab.is-hidden { opacity: 1; visibility: visible; }
+html.wiz-done .wa-fab { opacity: 0; visibility: hidden; }
+
+/* Terms: same site dialog, with the overlay radius */
+.site .faq-list { display: grid; gap: 16px; align-content: start; }   /* with reserved min-height (JS), cards do not stretch */
+.site .faq-item { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-card); box-shadow: none; overflow: hidden; transition: border-color var(--t); }
+.site .faq-item:hover, .site .faq-item.open { border-color: #cfdbea; }
+.site .faq-q {
+  display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 64px; padding: 16px 24px; background: none; border: 0; cursor: pointer; text-align: left;
+  font: inherit; font-weight: 600; color: var(--c-text);
+}
+@media (hover: hover) { .site .faq-q:hover { color: var(--c-primary); } }
+.site .faq-q svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--c-primary); transition: transform var(--t); }
+.site .faq-item.open .faq-q svg { transform: rotate(180deg); }
+@media (max-width: 767px) {
+  .site .h-faq__more { font-size: var(--fs-base); }
+  .site .faq-q { padding-inline: 20px; }
+}
+.site .faq-q:focus-visible { outline-offset: -2px; }
+.site .faq-a p { font-size: 16px; line-height: 1.6; color: var(--c-body); max-width: 68ch; }
+/* Without JS the answers stay open: content is never lost */
+html:not(.js) .site .faq-a { grid-template-rows: minmax(0, 1fr); }
+
+/* FAQ: same block on every page */
+.h-faq { padding-block: var(--section); background: var(--c-subtle); }
+.h-faq__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+.h-faq__aside img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 20%; border-radius: 8px; margin-top: 24px; }
+.h-faq__aside figure { margin: 0; }
+.h-faq__more { margin: 12px 0 0; font-size: var(--fs-md); line-height: 1.5; color: var(--c-secondary); }
+.h-faq__more a { color: var(--c-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.h-faq__more a:hover { color: var(--c-primary-hover); }
+.h-faq__aside figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--c-secondary); }
+.h-faq__aside figcaption b { display: block; color: var(--c-text); font-weight: 600; }
+/* Desktop: the accordion starts level with the photo (not the heading). */
+@media (min-width: 1024px) {
+  .h-faq__grid { row-gap: 24px; }
+  .h-faq__aside { display: contents; }
+  .h-faq__head { grid-column: 1; grid-row: 1; }
+  .h-faq__aside figure { grid-column: 1; grid-row: 2; }
+  .h-faq__aside img { margin-top: 0; }
+  .h-faq__grid > .faq-list { grid-column: 2; grid-row: 2; }
+  /* No photo: heading on the left and questions on the right, on one row */
+  .h-faq__grid--solo > .faq-list { grid-row: 1; }
+}
+@media (max-width: 1023px) {
+  .h-faq__grid { grid-template-columns: 1fr; gap: 32px; }
+  .h-faq__aside img { max-width: 420px; }
+}
+@media (max-width: 767px) {
+  .h-faq__aside img { max-width: none; }
+}
+
+/* Shared system responsive rules */
+@media (min-width: 1024px) {
+  .site .site-header .hamburger { display: none; }
+}
+@media (max-width: 1023px) {
+  .site { --section: 56px; }
+  .site .site-header__inner { min-height: 72px; }
+  .site .site-header .nav, .site .header-actions .btn { display: none; }
+  .site .site-header .hamburger { display: inline-flex; }
+  .site .mobile-menu {
+    display: block; position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--c-surface); box-shadow: 0 18px 40px -12px rgba(15, 23, 42, .18);
+    visibility: hidden; opacity: 0; transform: translateY(-8px);
+    transition: opacity .15s ease, transform .15s ease, visibility 0s linear .15s;
+  }
+  .site .mobile-menu.open {
+    visibility: visible; opacity: 1; transform: none;
+    transition: opacity .22s cubic-bezier(.22, .61, .36, 1), transform .22s cubic-bezier(.22, .61, .36, 1), visibility 0s;
+  }
+  html.menu-open { overflow: hidden; }
+  .site .mobile-menu .btn { display: flex; }
+  .site .site-footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  /* Logo and description full width (in half a column it wrapped to 5 lines);
+     "Atención" ends up alone on its row, so it also takes the full width and does not break the hours. */
+  .site .site-footer__grid > :first-child, .site .site-footer__grid > :last-child { grid-column: 1 / -1; }
+  .site .site-footer__about { max-width: 44ch; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .site .site-footer__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .site .site-footer__grid > :last-child { grid-column: auto; }
+}
+@media (max-width: 767px) {
+  .site { --section: 48px; --gutter: 20px; }
+  .site .btn { padding-inline: 16px; }
+}
+
+/* Inner pages: same components as the home ------------------------------- */
+/* Navy root background: it is what shows on scroll bounce (Mac and iPhone).
+   The hero continues above and the footer below; in white, the bounce left the
+   transparent header with its white text on white. */
+/* Anchors (#servicios, #contacto…) land just below the fixed header:
+   --hdr is its real height, measured by JS at every width. */
+html { scroll-padding-top: var(--hdr); background: var(--navy); }
+/* No accidental zoom on phones: double tap does not zoom (two-finger pinch
+   still works) and no field goes below 16px, which is what makes iPhone zoom
+   in on focus. */
+html { touch-action: manipulation; }
+.site :is(input, select, textarea) { font-size: max(16px, 1em); }
+.site .site-header .nav__dd > a.is-active { color: var(--c-focus-inverse); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.site .site-header.is-scrolled .nav__dd > a.is-active { color: var(--c-primary); }
+
+/* Page header: flat navy, the fixed header sits on top */
+.site .page-hero { margin-top: 0; background: var(--c-navy); }
+.site .page-hero .wrap { padding: 136px var(--gutter) 56px; }
+@media (max-width: 1023px) { .site .page-hero .wrap { padding: 112px var(--gutter) 40px; } }
+
+/* Legacy buttons: same variants under the old names */
+.site .wiz-btn, .site .wiz-restart { min-height: 48px; padding: 12px 24px; gap: 8px; border-radius: var(--r-control); font-size: 16px; font-weight: 600; line-height: 1.25; }
+.site .wiz-btn svg, .site .wiz-restart svg { width: 20px; height: 20px; }
+.site .wiz-btn--wa { background: var(--c-wa); }
+.site .wiz-btn--wa:hover { background: var(--c-wa-hover); }
+
+/* Works filters: same buttons; the active one is solid blue */
+.site .works-filter { min-height: 48px; padding: 12px 24px; border: 1px solid var(--c-action-hover); border-radius: var(--r-control); background: var(--c-surface); color: var(--c-action-hover); font-size: 16px; font-weight: 600; line-height: 1.25; }
+.site .works-filter:hover { background: var(--c-selected); }
+.site .works-filter.is-active { background: var(--c-action); border-color: var(--c-action); color: #fff; }
+.site .works-filter.is-active:hover { background: var(--c-action-hover); border-color: var(--c-action-hover); }
+
+/* Quote action in the service sidebar */
+
+/* Icons without a coloured square around them */
+.site :is(.icon-chip, .wiz-opt__ic, .svc-detail__icon, .timeline__ic, .quote-benefit__ic, .quote-opt__ic, .quote-secure__ic) {
+  width: auto; height: auto; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none;
+  color: var(--c-primary);
+}
+.site .wiz-opt--big .wiz-opt__ic { width: auto; height: auto; }
+.site .svc-vcard__icon { display: none; }
+.site .quote-secure__ic { color: var(--c-focus-inverse); }
+.site .quote-secure__ic svg { width: 22px; height: 22px; color: inherit; }
+/* "¿Cómo funciona la cotización?" line: level with the icon center (30px);
+   the icon carries the section background (white) to cut the line on each side. */
+
+/* Flat surfaces: borders separate, shadows are for what overlaps */
+.site :is(.svc-vcard, .svc-vcard:hover, .svc-side__box, .wiz-box, .wiz-result, .quote-summary, .quote-help, .dark-panel, .cta-banner, .result-card, .contact-card) { box-shadow: none; }
+.site .svc-vcard:hover { border-color: var(--c-primary); }
+/* Photos and map without shadow: the site is flat */
+.site :is(.contact-map__frame, .svc-detail__cover, .svc-detail__pic) { box-shadow: none; }
+
+/* Sections: same vertical spacing as the home (72 / 56 / 48 px) */
+.site .section { padding-block: var(--section); }
+
+/* Section headings: same space to the content on every page */
+.site .section-head { margin-bottom: 32px; }
+
+/* Quote benefits in the service detail */
+.svc-perks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; }
+.svc-perk { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-xs); font-weight: 600; color: var(--c-inverse-2); }
+
+/* Contact */
+
+/* 44px touch targets on standalone links */
+.h-textlink { display: inline-flex; align-items: center; min-height: 44px; }
+/* Breadcrumbs: the 44px touch target comes from padding with a negative margin,
+   so the line does not grow. If it does not fit on one line, the last segment
+   wraps whole. */
+.site .breadcrumb { flex-wrap: wrap; row-gap: 4px; line-height: 1.4; }
+.site .breadcrumb a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+@media (prefers-reduced-motion: reduce) {
+  .site .mobile-menu, .site .mobile-menu.open { transition: none; transform: none; }
+  .nav__dd.is-open .nav__menu-inner { animation: none; }
+}
+
+/* ==========================================================================
+   "PRECISION WORKSHOP" LAYER (2026-11)
+   Goes last: refines the shared system without discarding what came before.
+   Order: base · buttons · focus · header · mobile menu · bottom bar ·
+   footer · page-hero · FAQ · service · quote · works · contact · motion.
+   ========================================================================== */
+
+/* ---- Base ---------------------------------------------------------------- */
+[hidden] { display: none !important; }
+html { background: var(--navy-deep); }
+.site { font-family: var(--font-body); background: var(--navy-deep); }
+.site :is(h1, h2, h3) { font-family: var(--font-display); font-weight: 600; text-wrap: balance; }
+.site h1 { font-size: var(--fs-4xl); line-height: 1.05; letter-spacing: -.02em; }
+.site h2 { font-size: var(--fs-3xl); line-height: 1.1; letter-spacing: -.015em; }
+.site h3 { font-size: var(--fs-lg); line-height: 1.25; letter-spacing: -.01em; }
+.site p { text-wrap: pretty; }
+.site a:hover { color: var(--steel); }
+.site ::selection { background: var(--navy); color: #fff; }
+html { scrollbar-color: #33427a var(--navy-deep); }
+
+/* Tabular figures in data (hours, summaries, counter). */
+.site :is(dd, td, .lb__count) { font-variant-numeric: tabular-nums; }
+/* Short note next to a heading or card: normal text, no mono or marker. */
+.note { display: block; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.on-dark .note { color: var(--on-dark-3); }
+
+
+/* ---- Buttons --------------------------------------------------------------
+   One primary per view: sky blue with navy text (8.2:1). */
+.site .btn { font-family: var(--font-body); letter-spacing: -.005em; }
+.site :is(.btn--primary, .btn--on-dark, .btn--accent, .wiz-btn) {
+  background: var(--accent); border-color: transparent; color: var(--navy-deep);
+}
+.site :is(.btn--primary, .btn--on-dark, .btn--accent, .wiz-btn):hover { background: var(--accent-hi); color: var(--navy-deep); }
+.site :is(.btn--secondary, .btn--outline, .wiz-restart) { background: #fff; border: 1px solid var(--line-2); color: var(--ink); }
+.site :is(.btn--secondary, .btn--outline, .wiz-restart):hover { background: var(--soft); border-color: var(--steel); color: var(--brand); }
+.site :is(.btn--wa, .wiz-btn--wa) { background: var(--wa); color: #fff; }
+.site :is(.btn--wa, .wiz-btn--wa):hover { background: #0c6a34; color: #fff; }
+.site .btn--on-dark-outline, .site .btn--ghost-dark { background: transparent; border-color: rgba(201,212,232,.5); color: #fff; }
+.site .btn--on-dark-outline:hover, .site .btn--ghost-dark:hover { background: rgba(255,255,255,.1); border-color: #fff; color: #fff; }
+.site .btn--lg { min-height: 56px; padding-inline: 28px; font-size: 17px; }
+.site .btn > svg:last-child:not(:first-child) { transition: transform var(--d2) var(--ease); }
+@media (hover: hover) { .site .btn:hover > svg:last-child:not(:first-child) { transform: translateX(3px); } }
+/* Text link with arrow: secondary action, never competes with the button. */
+.h-textlink { color: var(--steel); font-weight: 600; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; transition: text-decoration-color var(--d1) var(--ease), color var(--d1) var(--ease); }
+.h-textlink:hover { text-decoration-color: currentColor; }
+.on-dark .h-textlink, .h-textlink--on-dark { color: #fff; text-decoration-color: rgba(255,255,255,.45); }
+.on-dark .h-textlink:hover, .site .h-textlink--on-dark:hover { color: #fff; text-decoration-color: #fff; }
+
+/* ---- Focus ------------------------------------------------------------------ */
+.site :focus-visible { outline: 2px solid var(--steel); outline-offset: 3px; border-radius: 4px; }
+.site :is(.on-dark, .site-footer, .page-hero) :focus-visible,
+html:not(.menu-open) .site .site-header:not(.is-scrolled) :focus-visible { outline-color: var(--accent-hi); }
+.site .btn:focus-visible { outline-offset: 3px; border-radius: var(--r-sm); }
+.h-skip { background: var(--accent); color: var(--navy-deep); z-index: 200; }
+
+/* ---- Header ---------------------------------------------------------------
+   Transparent over the hero; on scroll, translucent white with a light blur
+   and a border. The transition is colour only: no jump. */
+.site .site-header {
+  background: rgba(10,18,56,0); border-bottom: 1px solid rgba(201,212,232,.16);
+  transition: background-color var(--d2) var(--ease), border-color var(--d2) var(--ease), box-shadow var(--d2) var(--ease);
+}
+.site .site-header.is-scrolled {
+  background: rgba(255,255,255,.9); border-bottom-color: var(--line);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px);
+  box-shadow: 0 1px 0 rgba(15,25,73,.03);
+}
+html.menu-open .site .site-header { background: #fff; border-bottom-color: var(--line); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.site .site-header__inner { min-height: 76px; }
+.site .site-header .nav { font-size: 15px; gap: 30px; }
+.site .site-header .nav > a, .site .site-header .nav__dd > a { font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+.site .site-header .nav > a:hover, .site .site-header .nav__dd > a:hover { color: #fff; }
+.site .site-header .nav > a.is-active, .site .site-header .nav__dd > a.is-active {
+  color: #fff; font-weight: 600; text-decoration: none;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.site .site-header.is-scrolled .nav > a.is-active, .site .site-header.is-scrolled .nav__dd > a.is-active { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent-ink); }
+.site .site-header.is-scrolled .nav > a:hover, .site .site-header.is-scrolled .nav__dd > a:hover { color: var(--brand); }
+@media (min-width: 1024px) {
+  .site .site-header__inner { grid-template-columns: 132px minmax(0, 1fr) auto; }
+  .site .site-header .nav { width: auto; justify-self: start; margin-left: 40px; }
+}
+.site .header-actions { gap: 20px; }
+.site .h-header-cta { min-height: 44px; padding: 10px 18px; font-size: 15px; }
+.site .nav__menu-inner { border-radius: var(--r-md); box-shadow: var(--e3); border-color: var(--line); }
+
+/* Hamburger: two bars that cross. No border or label; 44×44. */
+.site .site-header .hamburger,
+.site .site-header.is-scrolled .hamburger,
+html.menu-open .site .site-header .hamburger {
+  width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: var(--ink);
+  place-items: center; margin-right: -10px;
+}
+html:not(.menu-open) .site .site-header:not(.is-scrolled) .hamburger { background: transparent; color: #fff; border: 0; }
+.hamburger__bars { position: relative; display: block; width: 22px; height: 12px; }
+.hamburger__bars i { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: currentColor; transition: transform var(--d2) var(--ease), top var(--d2) var(--ease); }
+.hamburger__bars i:first-child { top: 0; }
+.hamburger__bars i:last-child { top: 10px; }
+html.menu-open .hamburger__bars i:first-child { top: 5px; transform: rotate(45deg); }
+html.menu-open .hamburger__bars i:last-child { top: 5px; transform: rotate(-45deg); }
+
+/* ---- Mobile menu: full-screen panel ---------------------------------------
+   Grouped services, large WhatsApp at the bottom. Esc closes it and focus is
+   trapped inside (site.js). */
+@media (max-width: 1023px) {
+  :root { --hdr: 65px; }
+  .site .site-header__inner { min-height: 64px; }
+  .site .mobile-menu {
+    position: fixed; inset: var(--hdr) 0 0 0; top: var(--hdr);
+    display: flex; flex-direction: column; padding: 0; border-top: 0;
+    max-height: none; overflow: hidden; background: #fff; box-shadow: none;
+    visibility: hidden; opacity: 0; transform: translateY(-6px);
+    transition: opacity var(--d1) ease, transform var(--d1) ease, visibility 0s linear var(--d1);
+  }
+  .site .mobile-menu.open {
+    max-height: none; overflow: hidden; visibility: visible; opacity: 1; transform: none;
+    transition: opacity var(--d2) var(--ease), transform var(--d2) var(--ease), visibility 0s;
+  }
+  .mm { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 8px 20px 24px; }
+  .mm__top { display: grid; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  .mm__top a { display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+  .mm__top a[aria-current] { color: var(--brand); box-shadow: inset 3px 0 0 var(--accent-ink); padding-left: 14px; margin-left: -20px; padding-left: 17px; }
+  .mm__group { padding-top: 20px; }
+  .mm__label { margin: 0 0 4px; font-size: var(--fs-2xs); font-weight: 500; color: var(--faint); }
+  .mm__group a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font-size: 17px; font-weight: 500; color: var(--body); border-bottom: 1px solid var(--line); }
+  .mm__group a svg { width: 18px; height: 18px; color: var(--faint); flex-shrink: 0; }
+  .mm__group a:active, .mm__top a:active { color: var(--brand); }
+  .mm__foot { flex: none; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--soft); }
+  .mm__foot .btn { display: flex; width: 100%; min-height: 56px; font-size: 17px; }
+  .mm__status { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+}
+@media (min-width: 1024px) { .site .mobile-menu { display: none !important; } }
+
+/* Open/closed status: dot + text (never colour alone). */
+.status { display: inline-flex; align-items: center; gap: 8px; }
+.status__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
+.status.is-open .status__dot { background: #2fbf71; }
+.status.is-closed .status__dot { background: transparent; border: 2px solid currentColor; opacity: .7; }
+
+/* ---- Floating WhatsApp on phone and tablet -----------------------------------
+   Smaller and tucked against the iPhone safe area. The footer reserves its
+   height so it never covers text or links at the end of a page. */
+@media (max-width: 1023px) {
+  .site .wa-fab { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 54px; height: 54px; }
+  .site .wa-fab svg { width: 28px; height: 28px; }
+  .site .site-footer { padding-bottom: 86px; }
+  html.menu-open .wa-fab, html.lb-open .wa-fab, html.terms-open .wa-fab { opacity: 0; visibility: hidden; }
+}
+@media print { .wa-fab, .site-header { display: none !important; } }
+
+/* ---- Footer ---------------------------------------------------------------- */
+.site .site-footer { background: var(--navy-deep); border-top: 1px solid var(--line-dark); }
+.site .site-footer__title { font-size: var(--fs-2xs); font-weight: 500; color: var(--on-dark-3); }
+.site .site-footer__links a, .site .site-footer__about { color: var(--on-dark-2); }
+.site .site-footer__links a { min-height: 32px; display: inline-flex; align-items: center; }
+.site .site-footer__hours { display: grid; grid-template-columns: 9.5em auto; gap: 0 8px; font-size: 13px; color: var(--on-dark-2); margin-bottom: 8px; }
+.site .site-footer__hours.is-today { color: #fff; }
+.site .site-footer__hours.is-today { box-shadow: -10px 0 0 var(--navy-deep), -12px 0 0 var(--accent); }
+.site .site-footer__bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; max-width: var(--max); margin: 0 auto; text-align: left; color: var(--on-dark-3); border-top-color: var(--line-dark); font-size: 14px; }
+.site .site-footer__bar a { color: var(--on-dark-2); text-decoration: underline; text-underline-offset: 3px; }
+.site .site-footer__bar a:hover { color: #fff; }
+.site .site-footer__social a:hover { border-color: var(--accent); }
+/* Instagram (stroke) and WhatsApp (fill) at the same optical size: the stroke
+   spans 20 of the 24 viewBox units, so it is drawn slightly larger. */
+.site .site-footer__social { gap: 16px; margin-top: 24px; }
+.site .site-footer__social svg { width: 20px; height: 20px; }
+.site .site-footer__social a[aria-label^="Instagram"] svg { width: 23px; height: 23px; stroke-width: 1.8; }
+.site .wa-fab { box-shadow: var(--e2); }
+
+/* ---- Inner page header ------------------------------------------------------ */
+.site .page-hero { background: var(--navy-deep); position: relative; }
+.site .page-hero .wrap { padding: calc(var(--hdr) + 56px) var(--gutter) 56px; }
+@media (max-width: 1023px) { .site .page-hero .wrap { padding: calc(var(--hdr) + 32px) var(--gutter) 36px; } }
+.site .page-hero h1 { font-size: clamp(34px, 3.2vw + 20px, 56px); font-weight: 600; margin-bottom: 0; max-width: 20ch; }
+.site .page-hero .breadcrumb { margin-bottom: 18px; }
+.site .breadcrumb { font-size: var(--fs-2xs); font-weight: 500; color: var(--on-dark-3); gap: 8px; }
+.site .breadcrumb a { color: var(--on-dark-2); }
+.site .breadcrumb a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.site .breadcrumb svg { width: 14px; height: 14px; color: var(--on-dark-3); }
+.site .breadcrumb .current { color: var(--accent); }
+.page-hero__lead { margin: 16px 0 0; max-width: 56ch; font-size: var(--fs-md); line-height: 1.55; color: var(--on-dark-2); }
+
+.site .section-head { max-width: 720px; margin-bottom: 40px; }
+.site .section-head h2 { margin-bottom: 12px; }
+.site .dark-panel { background: var(--navy); border-radius: var(--r-md); }
+.site .cta-banner__text h2 { font-size: var(--fs-2xl); }
+.site .cta-banner__text p { font-size: var(--fs-base); color: var(--on-dark-2); }
+.site .svc-perk { font-size: var(--fs-2xs); font-weight: 500; color: var(--on-dark-2); }
+.site .svc-perk svg { width: 16px; height: 16px; color: var(--accent); }
+
+/* Service cards (services page): border at rest, shadow on hover only. */
+.site .svc-vcard { border-color: var(--line); transition: border-color var(--d2) var(--ease), box-shadow var(--d2) var(--ease), transform var(--d2) var(--ease); }
+.site .svc-vcard__media img { transition: transform .5s var(--ease); }
+.site .svc-vcard__body { padding: 22px 24px 26px; }
+.site .svc-vcard__body p { margin-bottom: 16px; }
+.site .svc-vcard__more { color: var(--steel); font-weight: 600; }
+.site .svc-vcard__more svg { transition: transform var(--d2) var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .site .svc-vcard:hover { border-color: var(--line-2); box-shadow: var(--e2); }
+  .site .svc-vcard:hover .svc-vcard__media img { transform: scale(1.04); }
+  .site .svc-vcard:hover .svc-vcard__more svg { transform: translateX(4px); }
+}
+
+/* ---- FAQ with <details>/<summary> --------------------------------------------
+   Native: works without JS and with the keyboard. name="…" keeps only one open
+   at a time. The height animation is progressive enhancement (::details-content). */
+.site .faq-list { gap: 0; border-top: 1px solid var(--line-2); }
+.site details.faq-item { border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; background: none; overflow: visible; }
+.site details.faq-item:hover { border-color: var(--line-2); }
+.site summary.faq-q {
+  list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 68px; padding: 18px 4px; cursor: pointer;
+  font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; color: var(--ink);
+  transition: color var(--d1) var(--ease);
+}
+.site summary.faq-q::-webkit-details-marker { display: none; }
+@media (hover: hover) { .site summary.faq-q:hover { color: var(--brand); } }
+.faq-q__ic { position: relative; flex: none; width: 28px; height: 28px; border: 1px solid var(--line-2); border-radius: 50%; transition: background var(--d2) var(--ease), border-color var(--d2) var(--ease); }
+.faq-q__ic::before, .faq-q__ic::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; margin: -.75px 0 0 -5px; background: var(--ink); transition: transform var(--d2) var(--ease), background var(--d2) var(--ease); }
+.faq-q__ic::after { transform: rotate(90deg); }
+details[open] > summary .faq-q__ic { background: var(--navy); border-color: var(--navy); }
+details[open] > summary .faq-q__ic::before, details[open] > summary .faq-q__ic::after { background: #fff; }
+details[open] > summary .faq-q__ic::after { transform: rotate(0deg); }
+details.is-closing > summary .faq-q__ic { background: transparent; border-color: var(--line-2); }
+details.is-closing > summary .faq-q__ic::before, details.is-closing > summary .faq-q__ic::after { background: var(--ink); }
+details.is-closing > summary .faq-q__ic::after { transform: rotate(90deg); }
+.site details.faq-item .faq-a { display: block; overflow: visible; }
+.site details.faq-item .faq-a p { margin: 0; padding: 0 44px 22px 4px; font-size: 16px; line-height: 1.65; color: var(--body); max-width: 64ch; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Without JS only: with JS, initFaqAnim() animates in every browser. */
+  @supports (interpolate-size: allow-keywords) {
+    html:not(.js) .site details.faq-item { interpolate-size: allow-keywords; }
+    html:not(.js) .site details.faq-item::details-content { block-size: 0; overflow: hidden; opacity: 0; transition: block-size var(--d3) var(--ease), opacity var(--d2) var(--ease), content-visibility var(--d3) allow-discrete; }
+    html:not(.js) .site details.faq-item[open]::details-content { block-size: auto; opacity: 1; }
+  }
+}
+.h-faq { background: var(--soft); }
+
+/* ---- Motion ------------------------------------------------------------------
+   No scroll reveal: all content is visible from load. */
+@media (prefers-reduced-motion: reduce) {
+  .site *, .site *::before, .site *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---- Numbered steps (service and quote) -------------------------------------- */
+.sv-steps { list-style: none; margin: 0 0 40px; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.sv-steps li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.sv-steps__n { font-size: 14px; font-weight: 600; color: var(--accent-ink); padding-top: 3px; }
+.site .sv-steps h3 { font-size: 18px; margin: 0 0 4px; }
+.sv-steps p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted); }
+@media (min-width: 900px) {
+  .sv-steps--row { grid-template-columns: repeat(4, 1fr); gap: 32px; border-top: 0; }
+  .sv-steps--row li { grid-template-columns: 1fr; gap: 14px; padding: 20px 0 0; border-bottom: 0; border-top: 1px solid var(--navy); }
+}
+
+/* ---- Service page -------------------------------------------------------------- */
+.site .sv-hero .wrap { padding-bottom: 48px; }
+.sv-hero__grid { display: grid; gap: 32px; }
+.sv-hero__media { overflow: hidden; border-radius: var(--r-md); border: 1px solid var(--line-dark); background: var(--navy); aspect-ratio: 16 / 10; }
+.sv-hero__media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.94) contrast(1.03); }
+.sv-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 26px 0 0; border-top: 1px solid var(--line-dark); }
+.sv-facts > div { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line-dark); }
+.sv-facts > div:first-child { grid-column: 1 / -1; }
+.sv-facts dt { font-size: 12px; color: var(--on-dark-3); margin-bottom: 4px; }
+.sv-facts dd { margin: 0; font-size: 17px; font-weight: 500; letter-spacing: -.02em; color: #fff; }
+.sv-facts > div:first-child dd { color: var(--accent); font-size: 20px; }
+.sv-hero__cta { display: grid; gap: 6px; margin-top: 26px; }
+.sv-hero__cta .h-textlink { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; }
+#svc-lead { min-height: 7em; }
+@media (min-width: 640px) { #svc-lead { min-height: 4.7em; } }
+@media (min-width: 640px) {
+  .sv-facts { grid-template-columns: 1.3fr 1fr 1fr; }
+  .sv-facts > div:first-child { grid-column: auto; }
+  .sv-facts > div + div { padding-left: 16px; border-left: 1px solid var(--line-dark); }
+  .sv-hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+}
+@media (min-width: 1024px) {
+  .sv-hero__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; align-items: center; }
+  .site .sv-hero h1 { font-size: clamp(36px, 2.6vw + 14px, 52px); }
+}
+
+/* Horizontal chips to switch service (mobile/tablet only). */
+.sv-switch { position: sticky; top: var(--hdr); z-index: 40; background: #fff; border-bottom: 1px solid var(--line); }
+.sv-switch__dd > summary {
+  list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 60px; padding: 8px var(--gutter, 20px); cursor: pointer;
+}
+.sv-switch__dd > summary::-webkit-details-marker { display: none; }
+.sv-switch__now { display: grid; gap: 1px; min-width: 0; line-height: 1.25; }
+.sv-switch__now small { font-size: 12px; color: var(--faint); }
+.sv-switch__now b { font-size: 16px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sv-switch__cta { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: var(--r-sm); font-size: 14px; font-weight: 600; color: var(--steel); }
+.sv-switch__cta svg { width: 16px; height: 16px; transition: transform var(--d2) var(--ease); }
+.sv-switch__dd[open] .sv-switch__cta svg { transform: rotate(180deg); }
+.sv-switch__list {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+  padding: 4px var(--gutter, 20px) 16px; border-top: 1px solid var(--line);
+  max-height: calc(100dvh - var(--hdr) - 80px); overflow-y: auto;
+}
+.sv-switch__list a {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 52px; margin-top: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: #fff; font-size: 15px; font-weight: 500; line-height: 1.25; color: var(--body);
+}
+.sv-switch__list a svg { flex: none; width: 16px; height: 16px; color: var(--faint); }
+.sv-switch__list a.is-active { border-color: var(--accent-ink); background: var(--accent-tint); color: var(--ink); font-weight: 600; }
+.sv-switch__list a.is-active svg { color: var(--accent-ink); }
+@media (hover: hover) { .site .sv-switch__list a:hover { border-color: var(--line-2); background: var(--soft); color: var(--ink); } }
+@media (max-width: 359px) { .sv-switch__list { grid-template-columns: 1fr; } }
+@media (min-width: 1024px) { .sv-switch { display: none; } }
+/* With the list open, the floating WhatsApp does not cover the last option. */
+html:has(.sv-switch__dd[open]) .wa-fab { opacity: 0; visibility: hidden; }
+
+.site .svc-layout { grid-template-columns: 300px minmax(0, 1fr); gap: 64px; }
+.site .svc-side { top: calc(var(--hdr) + 24px); gap: 20px; }
+.site .svc-side__box { padding: 0; border: 0; background: none; }
+.site .svc-side__box h2 { font-size: var(--fs-2xs); font-weight: 500; letter-spacing: 0; color: var(--faint); margin-bottom: 8px; }
+.site .svc-side__nav { border-left: 1px solid var(--line); }
+.site .svc-side__nav a { min-height: 44px; padding: 8px 16px; margin-left: -1px; border-left: 2px solid transparent; border-radius: 0; font-size: 15px; font-weight: 500; color: var(--muted); }
+.site .svc-side__nav a:hover { background: none; color: var(--ink); border-left-color: var(--line-2); }
+.site .svc-side__nav a.is-active { background: none; color: var(--ink); font-weight: 600; border-left-color: var(--accent-ink); }
+.svc-side__sum { padding: 22px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--soft); }
+.svc-side__name { margin: 8px 0 14px; font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; color: var(--ink); }
+.svc-side__sum dl { margin: 0 0 18px; border-top: 1px solid var(--line-2); }
+.svc-side__sum dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line-2); font-size: 14px; }
+.svc-side__sum dt { color: var(--muted); }
+.svc-side__sum dd { margin: 0; font-size: 13px; font-weight: 500; color: var(--ink); text-align: right; }
+.svc-side__pdf { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--steel); }
+.svc-side__pdf[hidden] { display: none; }
+.svc-side__pdf svg { width: 18px; height: 18px; }
+.site .svc-detail h2 { font-size: var(--fs-2xl); margin: 0 0 14px; }
+.site .svc-detail > .svc-detail__body:first-child { font-size: var(--fs-md); line-height: 1.6; color: var(--body); margin-bottom: 44px; max-width: 62ch; }
+.site .svc-detail__body, .site .svc-detail__intro { max-width: 66ch; }
+.site .svc-checks { list-style: none; padding: 0; gap: 0; margin: 0 0 36px; border-top: 1px solid var(--line); }
+.site .svc-check { padding: 14px 0; border-bottom: 1px solid var(--line); gap: 14px; }
+.site .svc-check > svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--accent-ink); }
+.site .svc-detail__pics { margin-bottom: 44px; gap: 16px; }
+.site .svc-detail__pic { border-radius: var(--r-md); }
+.site .svc-note { border-radius: var(--r-md); background: var(--soft); border-color: var(--line); margin: 0 0 44px; }
+.site .svc-note[hidden] { display: none; }
+.site .svc-note p { font-size: 16px; }
+.site .svc-detail .faq-list { margin-bottom: 8px; }
+@media (max-width: 1023px) {
+  .site .svc-layout { grid-template-columns: 1fr; gap: 0; }
+  .site .svc-side { position: static; order: 2; margin-top: 16px; }
+  .site .svc-side__box { display: none; }
+  .site .sv-main { padding-top: 36px; }
+}
+
+/* ---- Quote wizard --------------------------------------------------------------- */
+.wiz-section { background: var(--soft); }
+.site .quote-layout { grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; }
+.site .wiz-box { border-color: var(--line); border-radius: var(--r-md); box-shadow: var(--e2); padding: 32px 36px 36px; }
+.site .wiz-progress { margin-bottom: 22px; }
+#wiz-progress:empty { min-height: 78px; }
+.site .wiz-progress__head { align-items: baseline; margin-bottom: 12px; }
+.site .wiz-progress__step { font-size: var(--fs-2xs); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent-ink); }
+.site .wiz-progress__title { font-size: 14px; font-weight: 600; color: var(--ink); }
+.wiz-bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.wiz-bar i { display: block; height: 100%; background: var(--navy); transform-origin: 0 50%; transform: scaleX(0); transition: transform .45s var(--ease); }
+.site .wiz-progress__labels { list-style: none; display: flex; margin: 10px 0 0; padding: 0; }
+.site .wiz-progress__labels li { flex: 1; font-size: 13px; font-weight: 500; color: var(--faint); text-align: left; }
+.site .wiz-progress__labels li.done { color: var(--muted); }
+.site .wiz-progress__labels li.now { color: var(--ink); font-weight: 600; }
+.site .wiz-progress__labels li:last-child { flex: none; }
+.site .wiz-back { min-height: 44px; padding: 0 14px 0 10px; margin-bottom: 14px; margin-left: -10px; border: 0; background: none; color: var(--steel); font-size: 15px; font-weight: 600; }
+.site .wiz-back svg { width: 18px; height: 18px; transition: transform var(--d2) var(--ease); }
+.site .wiz-back:hover:not(:disabled) svg { transform: translateX(-3px); }
+.site .wiz-back:disabled { color: var(--faint); opacity: .55; cursor: default; }
+.site .wiz-pane h2 { font-size: var(--fs-2xl); font-weight: 600; letter-spacing: -.025em; margin-bottom: 8px; outline: none; }
+.site .wiz-pane > p:not(.wiz-note) { font-size: 16px; margin-bottom: 24px; }
+.site .wiz-grid { gap: 12px; }
+.site .wiz-opt {
+  width: 100%; min-height: 60px; text-align: left; font: inherit; color: var(--ink);
+  border: 1px solid var(--line-2); border-radius: var(--r-sm); background: #fff; cursor: pointer;
+  transition: border-color var(--d1) var(--ease), background var(--d1) var(--ease), box-shadow var(--d1) var(--ease), transform var(--d1) var(--ease);
+}
+.site .wiz-opt--big { min-height: 132px; padding: 20px; border-radius: var(--r-md); }
+.site .wiz-opt--brand { text-align: center; }
+.site .wiz-opt__label { font-size: 16px; font-weight: 600; }
+.site .wiz-opt--big .wiz-opt__label { font-family: var(--font-display); font-size: 19px; letter-spacing: -.01em; }
+.site .wiz-opt__ic svg { color: var(--brand); stroke-width: 1.6; }
+.site .wiz-opt--big .wiz-opt__ic svg { width: 30px; height: 30px; }
+@media (hover: hover) { .site .wiz-opt:hover { border-color: var(--navy); box-shadow: var(--e1); background: #fff; } }
+.site .wiz-opt:active { transform: scale(.985); background: var(--soft); }
+.site .wiz-opt:focus-visible { outline: 2px solid var(--steel); outline-offset: 2px; border-radius: var(--r-sm); }
+.site .wiz-opt.on { border-color: var(--navy); background: var(--chip); box-shadow: inset 0 0 0 1px var(--navy); }
+.site .wiz-opt__check { background: var(--navy); }
+.site .wiz-label { font-size: 15px; font-weight: 600; }
+.site .wiz-field { min-height: 52px; padding: 12px 16px; border: 1px solid var(--line-2); background: #fff; border-radius: var(--r-sm); }
+.site .wiz-field:hover { border-color: var(--faint); }
+.site .wiz-field:focus { border-color: var(--steel); box-shadow: 0 0 0 3px rgba(39,70,144,.18); }
+.site .wiz-btn { min-height: 56px; margin-top: 22px; font-size: 17px; }
+.site .wiz-skip { min-height: 48px; margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--steel); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; cursor: pointer; }
+.site .wiz-skip:hover { text-decoration-color: currentColor; }
+.site .wiz-result { margin-top: 18px; border-radius: var(--r-md); border-color: var(--line); }
+.site .wiz-result__price { background: var(--navy); padding: 28px 28px 30px; }
+.site .wiz-result__price small { font-size: var(--fs-2xs); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--on-dark-3); }
+.site .wiz-result__price-row { margin-top: 10px; align-items: baseline; gap: 6px 14px; }
+.site .wiz-result__price-row b { font-family: var(--font-display); font-size: clamp(24px, 9.6cqi, 48px); font-weight: 600; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; }
+.wiz-result__plus { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--accent); }
+.site .wiz-metric { padding: 16px 18px; border-right-color: var(--line); }
+.site .wiz-metric__label { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+.site .wiz-metric b { font-family: var(--font-display); font-size: 18px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.site .wiz-note { margin: 18px 0; font-size: 15px; }
+.site .wiz-caveat { background: var(--soft); border: 1px solid var(--line); }
+.wiz-edit { margin: 22px 0 0; padding: 16px 18px 6px; border: 1px solid var(--line); border-radius: var(--r-md); }
+.wiz-edit__t { margin: 0 0 8px; font-size: var(--fs-2xs); color: var(--faint); }
+.wiz-edit dl { margin: 0; }
+.wiz-edit__row { display: grid; grid-template-columns: 4.4em 1fr auto; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid var(--line); font-size: 15px; }
+.wiz-edit__row dt { color: var(--muted); }
+.wiz-edit__row dd { margin: 0; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.wiz-edit__btn { min-height: 44px; padding: 0 4px; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--steel); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; cursor: pointer; }
+.wiz-edit__btn:hover { text-decoration-color: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes wiz-fwd { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+  @keyframes wiz-back { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+  .wiz-pane--fwd { animation: wiz-fwd .28s var(--ease) both; }
+  .wiz-pane--back { animation: wiz-back .28s var(--ease) both; }
+}
+.site .quote-aside { top: calc(var(--hdr) + 24px); }
+.site .quote-summary { border-color: var(--line); border-radius: var(--r-md); padding: 22px; }
+.site .quote-summary h3 { font-size: 17px; margin-bottom: 14px; }
+.site .quote-summary__list { gap: 0; }
+.site .quote-summary__row { align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.quote-summary__mark { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--line-2); }
+.quote-summary__row.is-done .quote-summary__mark { background: var(--navy); border-color: var(--navy); }
+.site .quote-summary__row small { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.site .quote-summary__row b { font-size: 15px; font-weight: 500; color: var(--faint); }
+.site .quote-summary__row.is-done b { font-weight: 600; color: var(--ink); }
+.site .quote-summary__rule { margin: 0 0 12px; background: var(--line); }
+.site .quote-summary__pct { margin: 0; font-size: 14px; font-weight: 500; }
+.site .quote-summary__pct b { color: var(--ink); }
+.site .quote-secure { border-radius: var(--r-md); background: var(--navy); }
+.site .quote-secure__ic { color: var(--accent); }
+.site .quote-help { border-radius: var(--r-md); border-color: var(--line); }
+.site .quote-help b { font-family: var(--font-display); font-size: 17px; }
+.site .quote-help p { font-size: 15px; }
+/* Mobile: the side summary becomes a collapsible bar at the top. */
+.wiz-sum-m { display: none; }
+@media (max-width: 960px) {
+  .site .quote-layout { grid-template-columns: 1fr; gap: 14px; }
+  .wiz-sum-m { display: block; border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; }
+  .wiz-sum-m summary { list-style: none; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .wiz-sum-m summary::-webkit-details-marker { display: none; }
+  .wiz-sum-m__now { margin-left: auto; font-size: 13px; font-weight: 500; color: var(--accent-ink); }
+  .wiz-sum-m summary svg { width: 18px; height: 18px; color: var(--faint); transition: transform var(--d2) var(--ease); }
+  .wiz-sum-m[open] summary svg { transform: rotate(180deg); }
+  .site .wiz-sum-m .quote-summary { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 4px 16px 14px; }
+  .site .wiz-sum-m .quote-summary h3 { display: none; }
+  .site .wiz-sum-m .quote-summary__row:first-child { border-top: 0; }
+  .site .quote-aside { position: static; }
+  .site .quote-aside > .quote-summary { display: none; }
+  .site .wiz-box { padding: 22px 18px 24px; }
+}
+@media (max-width: 520px) {
+  .site .wiz-grid:not(.wiz-grid--rows):not(.wiz-grid--sm) { grid-template-columns: 1fr 1fr; }
+  .site .wiz-grid--rows { grid-template-columns: 1fr; }
+  .site .wiz-opt--big { min-height: 116px; padding: 16px; }
+  .site .wiz-progress__labels li:not(.now) { display: none; }
+  .site .wiz-progress__labels { display: none; }
+  .site .wiz-grid--sm { grid-template-columns: 1fr 1fr; }
+  .site .wiz-result__metrics { grid-template-columns: 1fr; }
+  .site .wiz-metric { display: flex; justify-content: space-between; align-items: baseline; border-right: 0; border-top: 1px solid var(--line); padding: 12px 18px; }
+  .site .wiz-metric__label { margin: 0; }
+  .site .wiz-result__price { padding: 22px 18px 24px; }
+}
+
+/* ---- Works: chip filters + viewer ---------------------------------------------- */
+/* works.js renders the grid: reserve the height so the footer does not jump. */
+#works:empty { min-height: 120vh; }
+.site .svc-vcard__body :is(h2, h3) { font-size: var(--fs-lg); line-height: 1.25; letter-spacing: -.015em; }
+.site .works-filters { gap: 8px; margin-bottom: 28px; }
+.site .works-filter { min-height: 44px; padding: 0 18px; border: 1px solid var(--line-2); border-radius: 999px; background: #fff; color: var(--body); font-size: 15px; font-weight: 500; transition: background var(--d1) var(--ease), border-color var(--d1) var(--ease), color var(--d1) var(--ease); }
+.site .works-filter:hover { background: var(--soft); border-color: var(--faint); }
+.site .works-filter.is-active, .site .works-filter.is-active:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+.site .works .work { border-radius: var(--r-sm); }
+.site .lb__count { color: var(--on-dark-3); }
+.site .lb :focus-visible { outline-color: var(--accent-hi); }
+
+/* ---- Contact: short form + details --------------------------------------------- */
+.site .contact-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; }
+.cform h2 { font-size: var(--fs-2xl); margin-bottom: 10px; }
+.cform__lead { margin: 0 0 26px; color: var(--muted); max-width: 52ch; }
+.field { margin-bottom: 20px; }
+.field label { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.field :is(input, select, textarea) {
+  display: block; width: 100%; min-height: 52px; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--r-sm);
+  background: #fff; color: var(--ink); font: inherit; font-size: 16px; line-height: 1.4;
+  transition: border-color var(--d1) var(--ease), box-shadow var(--d1) var(--ease);
+}
+.field textarea { resize: vertical; min-height: 112px; }
+/* Custom arrow: 14px from the edge, same as the text on the left. */
+.field select {
+  appearance: none; -webkit-appearance: none; padding-right: 44px; cursor: pointer;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 16px 16px;
+}
+.field :is(input, select, textarea):hover { border-color: var(--faint); }
+.site .field :is(input, select, textarea):focus-visible { outline: none; border-color: var(--steel); box-shadow: 0 0 0 3px rgba(39,70,144,.18); border-radius: var(--r-sm); }
+.field__help { margin: 8px 0 0; font-size: 14px; color: var(--faint); }
+.field__err { margin: 8px 0 0; font-size: 14px; font-weight: 500; color: #b42318; }
+.field__err::before { content: "! "; font-weight: 700; }
+.field.has-error :is(input, select, textarea) { border-color: #b42318; box-shadow: 0 0 0 3px rgba(180,35,23,.12); }
+.site .contact-list { border-top-color: var(--line); }
+.site .contact-card { padding: 16px 4px; border-bottom-color: var(--line); gap: 16px; align-items: center; min-height: 64px; }
+.site .contact-card .icon-chip svg { color: var(--brand); stroke-width: 1.6; }
+.site .contact-card b { font-size: 12px; font-weight: 500; color: var(--faint); margin-bottom: 2px; }
+.site .contact-card span { font-size: 16px; color: var(--ink); }
+.site a.contact-card:hover { background: var(--soft); }
+.hours--light { margin-top: 28px; border: 1px solid var(--line); border-radius: var(--r-md); border-collapse: separate; border-spacing: 0; width: 100%; font-size: 15px; }
+.hours--light caption { padding: 0 0 10px; text-align: left; font-size: 12px; color: var(--faint); }
+.hours--light th, .hours--light td { padding: 12px 16px; border-top: 1px solid var(--line); text-align: left; font-weight: 400; color: var(--body); }
+.hours--light tr:first-child :is(th, td) { border-top: 0; }
+/* Rounded corners on the cells (not overflow: hidden on the table, which
+   clipped the caption's H). */
+.hours--light tr:first-child th { border-top-left-radius: calc(var(--r-md) - 1px); }
+.hours--light tr:first-child td { border-top-right-radius: calc(var(--r-md) - 1px); }
+.hours--light tr:last-child th { border-bottom-left-radius: calc(var(--r-md) - 1px); }
+.hours--light tr:last-child td { border-bottom-right-radius: calc(var(--r-md) - 1px); }
+.hours--light td { text-align: right; white-space: nowrap; font-size: 14px; }
+.hours--light tr.is-today :is(th, td) { background: var(--accent-tint); color: var(--ink); font-weight: 600; }
+.hours--light tr.is-today th { box-shadow: inset 3px 0 0 var(--accent-ink); }
+.hours__today { margin-left: 8px; padding: 2px 6px; border-radius: var(--r-xs); background: var(--accent); font-size: 11px; font-weight: 600; color: var(--navy-deep); }
+.site .contact-map { margin-top: 48px; gap: 16px; align-items: flex-start; }
+.site .contact-map__frame { aspect-ratio: 16 / 7; border-radius: var(--r-md); border-color: var(--line); }
+@media (max-width: 1023px) { .site .contact-grid { grid-template-columns: 1fr; gap: 40px; } .site .contact-map__frame { aspect-ratio: 4 / 3; } .site .contact-map .btn { width: 100%; } }
+/* Map facade: static image + button; the Google iframe is created on tap. */
+.contact-map__facade { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #e8e4dc; cursor: pointer; }
+.contact-map__facade img { width: 100%; height: 100%; object-fit: cover; }
+.contact-map__pin { position: absolute; left: 50%; top: 50%; width: 32px; height: 44px; transform: translate(-50%, -100%); filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+.contact-map__cta { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); padding: 12px 20px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 600; font-size: 15px; line-height: 1.2; white-space: nowrap; box-shadow: 0 4px 14px rgba(10, 18, 56, .28); transition: background-color var(--d1) var(--ease); }
+.contact-map__facade:hover .contact-map__cta { background: var(--brand); }
+.contact-map__facade:focus-visible { outline-offset: -4px; }
+.contact-map__osm { position: absolute; top: 0; right: 0; display: inline-flex; align-items: center; min-height: 28px; padding: 4px 10px; background: rgba(255,255,255,.85); color: #333; font-size: 11px; line-height: 1.4; text-decoration: none; }
+.contact-map__osm:hover { text-decoration: underline; }
+.page-hero__lead .status { margin-left: 4px; color: #fff; white-space: nowrap; }
+
+/* ---- Short-text line height -------------------------------------------------
+   The body's 1.6 is for reading paragraphs. On labels, values, buttons and
+   cells, when a short text wraps to two lines ("Instalación de Windows") it
+   left a big gap between the lines. */
+.site :is(dt, dd, th, td, label, legend, button, summary, figcaption, small) { line-height: 1.3; }
+.site .btn { line-height: 1.25; }
+.site li { line-height: 1.5; }
+.site .wiz-edit__row { padding: 8px 0; }
+
+/* Standard WordPress pages (page.php: e.g. privacy policy). */
+.mnr-text { max-width: 760px; }
+.mnr-text > * + * { margin-top: 1em; }
+.mnr-text h2 { font-size: var(--fs-2xl); margin-top: 1.6em; }
+.mnr-text h3 { font-size: var(--fs-lg); margin-top: 1.4em; }
+.mnr-text ul, .mnr-text ol { padding-left: 1.3em; }
+.mnr-text a { color: var(--brand); text-decoration: underline; }

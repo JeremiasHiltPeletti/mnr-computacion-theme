@@ -1,0 +1,962 @@
+{
+ "services": [
+  {
+   "slug": "reparacion-pc",
+   "title": "Reparación y limpieza de PC de escritorio",
+   "short_name": "PC de escritorio",
+   "icon": "monitor",
+   "lead": "¿Tu PC se apaga sola, tarda en encender o hace ruido? La limpiamos a fondo, reparamos la falla y vuelve a rendir.",
+   "body": "Trabajamos con equipos de escritorio de todas las marcas. Cada reparación arranca con el diagnóstico y el presupuesto, los dos sin cargo: solo avanzamos con tu aprobación.",
+   "intro": "En cada reparación hacemos esto:",
+   "checks": [
+    "Diagnóstico completo del hardware y software",
+    "Limpieza interna y cambio de pasta térmica",
+    "Optimización del sistema operativo",
+    "Copia de seguridad preventiva de tus datos",
+    "Pruebas de estabilidad antes de la entrega"
+   ],
+   "features": "Incluye 30 días corridos de garantía sobre la reparación efectuada, repuestos originales cuando es necesario y asesoramiento sobre el cuidado del equipo.",
+   "price": "",
+   "turnaround": "48 a 72 h",
+   "note": "",
+   "faq": [
+    [
+     "¿Tiene costo el diagnóstico?",
+     "No. Revisamos tu PC y te pasamos el presupuesto sin cargo. Solo avanzamos con tu aprobación."
+    ],
+    [
+     "¿Qué pasa con mis archivos?",
+     "Antes de trabajar hacemos una copia de seguridad preventiva de tus datos, y no accedemos a tu información personal sin tu permiso."
+    ],
+    [
+     "¿Cuánto demora?",
+     "La mayoría de las reparaciones de PC se entregan en 48 a 72 hs. Un mantenimiento completo suele estar listo en 24 a 48 hs."
+    ]
+   ],
+   "photo": "sv-reparacion-pc-main.webp",
+   "photo_a": "sv-reparacion-pc-a.webp",
+   "photo_b": "sv-reparacion-pc-b.webp",
+   "brochure": "folleto-reparacion-pc.pdf",
+   "order": 1,
+   "photo_alt": "Reparación y limpieza de PC de escritorio",
+   "photo_a_alt": "PC de escritorio: detalle del trabajo",
+   "photo_b_alt": "PC de escritorio: otro detalle del trabajo",
+   "card": {
+    "photo": "svc1.webp",
+    "alt": "Reparación de PC de escritorio",
+    "h2": "Reparación y limpieza de PC de escritorio",
+    "text": "Diagnóstico completo, limpieza interna, cambio de pasta térmica y optimización para que tu PC vuelva a rendir."
+   },
+   "home": {
+    "size": "xl",
+    "photo": "svc1.webp",
+    "alt": "Interior de una PC de escritorio durante el mantenimiento",
+    "title": "Reparación y limpieza de PC de escritorio",
+    "turnaround": "Entrega en 48 a 72 h",
+    "text": "¿No sabés qué le pasa? Hacemos el diagnóstico y te pasamos el presupuesto sin cargo antes de tocar nada.",
+    "link_text": "Ver reparación de PC",
+    "order": 1
+   },
+   "menu": {
+    "group": "Reparación",
+    "position": 1
+   },
+   "seo_title": "Reparación y limpieza de PC de escritorio en Paraná | MNR Computación",
+   "seo_description": "¿Tu PC se apaga sola, tarda en encender o hace ruido? La limpiamos a fondo, reparamos la falla y vuelve a rendir."
+  },
+  {
+   "slug": "reparacion-notebook",
+   "title": "Reparación y limpieza de notebooks",
+   "short_name": "Notebooks",
+   "icon": "laptop",
+   "lead": "¿Tu notebook se calienta, se apaga sola o tarda en encender? La limpiamos a fondo, reparamos la falla y vuelve a rendir.",
+   "body": "Trabajamos con notebooks de todas las marcas. Cada reparación arranca con el diagnóstico y el presupuesto, los dos sin cargo: solo avanzamos con tu aprobación.",
+   "intro": "En cada reparación hacemos esto:",
+   "checks": [
+    "Diagnóstico completo del hardware y software",
+    "Limpieza interna y cambio de pasta térmica",
+    "Optimización del sistema operativo",
+    "Copia de seguridad preventiva de tus datos",
+    "Pruebas de estabilidad antes de la entrega"
+   ],
+   "features": "Incluye 30 días corridos de garantía sobre la reparación efectuada, repuestos originales cuando es necesario y asesoramiento sobre el cuidado del equipo.",
+   "price": "",
+   "turnaround": "24 a 72 h",
+   "note": "",
+   "faq": [
+    [
+     "¿Tiene costo el diagnóstico?",
+     "No. Revisamos tu notebook y te pasamos el presupuesto sin cargo. Solo avanzamos con tu aprobación."
+    ],
+    [
+     "¿Qué pasa con mis archivos?",
+     "Antes de trabajar hacemos una copia de seguridad preventiva de tus datos, y no accedemos a tu información personal sin tu permiso."
+    ],
+    [
+     "¿Cuánto demora?",
+     "Entre 24 y 72 hs según la falla. Un mantenimiento completo suele estar listo en 24 a 48 hs."
+    ]
+   ],
+   "photo": "notebook-main.webp",
+   "photo_a": "notebook-a.webp",
+   "photo_b": "notebook-b.webp",
+   "brochure": "folleto-reparacion-notebook.pdf",
+   "order": 2,
+   "photo_alt": "Reparación y limpieza de notebooks",
+   "photo_a_alt": "Notebooks: detalle del trabajo",
+   "photo_b_alt": "Notebooks: otro detalle del trabajo",
+   "card": {
+    "photo": "notebook-main.webp",
+    "alt": "Reparación de notebooks",
+    "h2": "Reparación y limpieza de notebooks",
+    "text": "Se calienta, se apaga sola o tarda en encender: la limpiamos, cambiamos la pasta térmica y reparamos la falla."
+   },
+   "home": {
+    "size": "row",
+    "photo": "notebook-main.webp",
+    "alt": "Reparación y limpieza de notebooks",
+    "title": "Reparación y limpieza de notebooks",
+    "turnaround": "Entrega en 24 a 72 h",
+    "text": "Se calienta, se apaga o tarda en encender.",
+    "link_text": "Ver notebooks",
+    "order": 3
+   },
+   "menu": {
+    "group": "Reparación",
+    "position": 2
+   },
+   "seo_title": "Reparación y limpieza de notebooks en Paraná | MNR Computación",
+   "seo_description": "¿Tu notebook se calienta, se apaga sola o tarda en encender? La limpiamos a fondo, reparamos la falla y vuelve a rendir."
+  },
+  {
+   "slug": "instalacion-windows",
+   "title": "Instalación de Windows",
+   "short_name": "Instalación de Windows",
+   "icon": "settings",
+   "lead": "¿Tu equipo anda lento, sin sistema o querés empezar de cero? Instalamos Windows limpio, con Office, drivers y todo listo para usar.",
+   "body": "Dejamos tu PC o notebook actualizada y optimizada: instalamos la versión de Windows que necesites, el paquete Office, los drivers y los programas que uses a diario, con una configuración prolija del sistema.",
+   "intro": "Te lo entregamos listo para usar desde el primer encendido.",
+   "checks": [
+    "Instalación de Windows 7, 8, 10 u 11",
+    "Instalación de paquete Office (2010, 2013 o 2019)",
+    "Instalación de drivers",
+    "Configuración general del sistema",
+    "Instalación de los programas que nos pidas",
+    "Configuración y optimización del sistema"
+   ],
+   "features": "Siempre que el equipo lo permita, hacemos una copia de seguridad de tus archivos antes de formatear. Te entregamos todo funcionando, actualizado y optimizado.",
+   "price": "$40.000",
+   "turnaround": "24 h",
+   "note": "",
+   "faq": [
+    [
+     "¿Pierdo mis archivos al formatear?",
+     "Siempre que el equipo lo permita, hacemos una copia de seguridad de tus archivos antes de formatear."
+    ],
+    [
+     "¿Qué versión de Windows instalan?",
+     "La que necesites: Windows 7, 8, 10 u 11, con el paquete Office, los drivers y los programas que uses a diario."
+    ],
+    [
+     "¿Cuánto demora?",
+     "Suele estar listo en 24 hs."
+    ]
+   ],
+   "photo": "windows.webp",
+   "photo_a": "drivers.webp",
+   "photo_b": "office.webp",
+   "brochure": "folleto-instalacion-windows.pdf",
+   "order": 3,
+   "photo_alt": "Instalación de Windows",
+   "photo_a_alt": "Instalación de Windows: detalle del trabajo",
+   "photo_b_alt": "Instalación de Windows: otro detalle del trabajo",
+   "card": {
+    "photo": "windows-tarjeta.webp",
+    "alt": "Instalación de Windows",
+    "h2": "Instalación de Windows",
+    "text": "Windows limpio con Office, drivers y programas: dejamos tu PC o notebook lista para usar, configurada y optimizada."
+   },
+   "home": {
+    "size": "small",
+    "photo": "windows.webp",
+    "alt": "Instalación de Windows",
+    "title": "Instalación de Windows",
+    "turnaround": "Listo en 24 h",
+    "text": "Windows limpio, con Office, drivers y tus programas.",
+    "link_text": "Ver instalación",
+    "order": 6
+   },
+   "menu": {
+    "group": "Instalación",
+    "position": 6
+   },
+   "seo_title": "Instalación de Windows en Paraná | MNR Computación",
+   "seo_description": "¿Tu equipo anda lento, sin sistema o querés empezar de cero? Instalamos Windows limpio, con Office, drivers y todo listo para usar."
+  },
+  {
+   "slug": "celulares",
+   "title": "Reparación de celulares",
+   "short_name": "Celulares",
+   "icon": "smartphone",
+   "lead": "Pantalla rota, batería que no dura o el equipo no carga. Reparamos tu celular con repuestos de calidad.",
+   "body": "Atendemos las principales marcas y modelos, con reparaciones que van desde el cambio de módulo hasta trabajos a nivel placa. La mayoría se resuelve en el día.",
+   "intro": "Esto incluye la reparación:",
+   "checks": [
+    "Revisión y presupuesto sin cargo",
+    "Cambio de pantallas, baterías y pines de carga",
+    "Reparaciones a nivel placa (microsoldadura)",
+    "Prueba de todas las funciones del equipo",
+    "30 días corridos de garantía sobre la reparación"
+   ],
+   "features": "Usamos repuestos de calidad y respetamos tu privacidad: nunca accedemos a tu información personal sin tu consentimiento.",
+   "price": "",
+   "turnaround": "En el día",
+   "note": "",
+   "faq": [
+    [
+     "¿Cuánto tarda la reparación?",
+     "La mayoría se resuelve en el día. Los trabajos a nivel placa pueden demorar más: si es así, te avisamos antes."
+    ],
+    [
+     "¿Acceden a mis fotos o mensajes?",
+     "No. Nunca accedemos a tu información personal sin tu consentimiento."
+    ],
+    [
+     "¿Qué garantía tiene?",
+     "30 días corridos de garantía sobre la reparación efectuada."
+    ]
+   ],
+   "photo": "sv-celulares-main.webp",
+   "photo_a": "sv-celulares-a.webp",
+   "photo_b": "sv-celulares-b.webp",
+   "brochure": "folleto-celulares.pdf",
+   "order": 4,
+   "photo_alt": "Reparación de celulares",
+   "photo_a_alt": "Celulares: detalle del trabajo",
+   "photo_b_alt": "Celulares: otro detalle del trabajo",
+   "card": {
+    "photo": "sv-celulares-main.webp",
+    "alt": "Reparación de celulares",
+    "h2": "Reparación de celulares",
+    "text": "Cambio de pantallas, baterías, pines de carga y reparaciones a nivel placa con repuestos de calidad."
+   },
+   "home": {
+    "size": "row",
+    "photo": "sv-celulares-main.webp",
+    "alt": "Limpieza del pin de carga de un celular",
+    "title": "Reparación de celulares",
+    "turnaround": "Listo en el día",
+    "text": "Pantalla, batería o pin de carga, con garantía.",
+    "link_text": "Ver celulares",
+    "order": 2
+   },
+   "menu": {
+    "group": "Reparación",
+    "position": 3
+   },
+   "seo_title": "Reparación de celulares en Paraná | MNR Computación",
+   "seo_description": "Pantalla rota, batería que no dura o el equipo no carga. Reparamos tu celular con repuestos de calidad."
+  },
+  {
+   "slug": "insumos",
+   "title": "Venta de insumos informáticos",
+   "short_name": "Insumos informáticos",
+   "icon": "keyboard",
+   "lead": "Componentes, periféricos y accesorios originales. Te asesoramos antes de que compres.",
+   "body": "Te ayudamos a elegir exactamente lo que necesitás según tu uso y presupuesto, sin venderte de más. Si no lo tenemos, lo conseguimos.",
+   "intro": "Nuestro objetivo es que compres bien la primera vez.",
+   "checks": [
+    "Asesoramiento personalizado según tu uso",
+    "Componentes y periféricos originales",
+    "Compatibilidad garantizada con tu equipo",
+    "Opciones para cada presupuesto",
+    "Instalación disponible en el local"
+   ],
+   "features": "Ofrecemos discos, memorias, fuentes, teclados, mouse, cables y mucho más, con la posibilidad de instalarlo y configurarlo por vos.",
+   "price": "",
+   "turnaround": "",
+   "note": "",
+   "faq": [
+    [
+     "¿Y si no sé qué comprar?",
+     "Te asesoramos según tu uso y tu presupuesto, y verificamos que sea compatible con tu equipo."
+    ],
+    [
+     "¿Lo instalan ustedes?",
+     "Sí. La instalación está disponible en el local."
+    ],
+    [
+     "¿Y si no tienen lo que busco?",
+     "Si no lo tenemos, lo conseguimos."
+    ]
+   ],
+   "photo": "sv-insumos-main.webp",
+   "photo_a": "sv-insumos-a.webp",
+   "photo_b": "sv-insumos-b.webp",
+   "brochure": "folleto-insumos.pdf",
+   "order": 5,
+   "photo_alt": "Venta de insumos informáticos",
+   "photo_a_alt": "Insumos informáticos: detalle del trabajo",
+   "photo_b_alt": "Insumos informáticos: otro detalle del trabajo",
+   "card": {
+    "photo": "svc3.webp",
+    "alt": "Insumos informáticos",
+    "h2": "Venta de insumos informáticos",
+    "text": "Componentes, periféricos y accesorios originales. Te asesoramos para que compres exactamente lo que necesitás."
+   },
+   "home": {
+    "size": "small",
+    "photo": "svc3.webp",
+    "alt": "SSD y memoria para ampliar una notebook",
+    "title": "Insumos informáticos",
+    "turnaround": "",
+    "text": "Discos, memorias, teclados y más, sin venderte de más.",
+    "link_text": "Ver insumos",
+    "order": 7
+   },
+   "menu": {
+    "group": "Productos",
+    "position": 8
+   },
+   "seo_title": "Venta de insumos informáticos en Paraná | MNR Computación",
+   "seo_description": "Componentes, periféricos y accesorios originales. Te asesoramos antes de que compres."
+  },
+  {
+   "slug": "camaras",
+   "title": "Instalación de cámaras de seguridad",
+   "short_name": "Cámaras de seguridad",
+   "icon": "cctv",
+   "lead": "Instalamos cámaras en tu casa o tu negocio y las ves desde el celular.",
+   "body": "Vamos al lugar y definimos con vos cuántas cámaras hacen falta y dónde van, para cubrir los puntos que más te importan.",
+   "intro": "Nos ocupamos de todo, desde el relevamiento hasta la puesta en marcha.",
+   "checks": [
+    "Relevamiento del lugar y asesoramiento",
+    "Instalación de cámaras en alta definición",
+    "Configuración de acceso remoto desde el celular",
+    "Grabación y almacenamiento seguro",
+    "Soporte y mantenimiento posterior"
+   ],
+   "features": "Trabajamos con equipos de alta definición, visión nocturna y acceso remoto, en hogares y en comercios.",
+   "price": "Desde $60.000 + materiales",
+   "turnaround": "3 a 5 días",
+   "note": "Trabajamos con cámaras de las marcas <strong>EZVIZ</strong> y <strong>TP-Link Tapo</strong>. Existen opciones más económicas en el mercado, pero suelen usar aplicaciones con publicidad y de baja calidad que terminan dando problemas. Por eso elegimos estas marcas, un poco más caras, para asegurarte una experiencia confiable y sin dolores de cabeza.",
+   "faq": [
+    [
+     "¿Puedo ver las cámaras desde el celular?",
+     "Sí. Configuramos el acceso remoto y te enseñamos a usarlo."
+    ],
+    [
+     "¿Cuánto tarda la instalación?",
+     "Una instalación nueva suele quedar lista entre 3 y 5 días desde que coordinamos, según la cantidad de cámaras y el lugar."
+    ],
+    [
+     "¿Qué marcas instalan?",
+     "EZVIZ y TP-Link Tapo. Son un poco más caras que otras opciones, pero sus aplicaciones no tienen publicidad y dan una experiencia confiable."
+    ],
+    [
+     "¿Hacen mantenimiento?",
+     "Sí. Damos soporte y mantenimiento posterior, y también ampliamos sistemas que ya están instalados."
+    ]
+   ],
+   "photo": "sv-camaras-main.webp",
+   "photo_a": "sv-camaras-a.webp",
+   "photo_b": "sv-camaras-b.webp",
+   "brochure": "folleto-camaras.pdf",
+   "order": 6,
+   "photo_alt": "Instalación de cámaras de seguridad",
+   "photo_a_alt": "Cámaras de seguridad: detalle del trabajo",
+   "photo_b_alt": "Cámaras de seguridad: otro detalle del trabajo",
+   "card": {
+    "photo": "svc4.webp",
+    "alt": "Cámaras de seguridad",
+    "h2": "Instalación de cámaras de seguridad",
+    "text": "Sistemas de videovigilancia para hogares y comercios, con acceso remoto desde tu celular y alta definición."
+   },
+   "home": null,
+   "menu": {
+    "group": "Instalación",
+    "position": 5
+   },
+   "seo_title": "Instalación de cámaras de seguridad en Paraná | MNR Computación",
+   "seo_description": "Instalamos cámaras en tu casa o tu negocio y las ves desde el celular."
+  },
+  {
+   "slug": "recuperacion",
+   "title": "Recuperación de datos",
+   "short_name": "Recuperación de datos",
+   "icon": "database-backup",
+   "lead": "¿Borraste algo importante o tu disco dejó de funcionar? Evaluamos el caso, te decimos qué se puede rescatar y tratamos tu información con total confidencialidad.",
+   "body": "Trabajamos sobre discos rígidos, SSD, pendrives y tarjetas de memoria dañadas o con archivos perdidos. Primero evaluamos el caso y te contamos qué se puede rescatar.",
+   "intro": "Tu información es privada y así la tratamos en cada etapa del proceso.",
+   "checks": [
+    "Diagnóstico del medio de almacenamiento",
+    "Recuperación de discos, SSD y memorias",
+    "Rescate de archivos borrados o dañados",
+    "Manejo 100% confidencial de tus datos",
+    "Entrega de la información en un medio nuevo"
+   ],
+   "features": "Trabajamos con herramientas específicas para rescatar la mayor cantidad de información posible, tanto en fallas lógicas como físicas.",
+   "price": "",
+   "turnaround": "",
+   "note": "",
+   "faq": [
+    [
+     "¿Se puede recuperar todo?",
+     "Depende del daño. Primero evaluamos el caso y te contamos qué se puede rescatar antes de avanzar."
+    ],
+    [
+     "¿Quién ve mis archivos?",
+     "El manejo de tus datos es 100% confidencial en cada etapa del proceso."
+    ],
+    [
+     "¿Cómo me entregan lo recuperado?",
+     "En un medio de almacenamiento nuevo."
+    ]
+   ],
+   "photo": "sv-recuperacion-main.webp",
+   "photo_a": "sv-recuperacion-a.webp",
+   "photo_b": "sv-recuperacion-b.webp",
+   "brochure": "folleto-recuperacion.pdf",
+   "order": 7,
+   "photo_alt": "Recuperación de datos",
+   "photo_a_alt": "Recuperación de datos: detalle del trabajo",
+   "photo_b_alt": "Recuperación de datos: otro detalle del trabajo",
+   "card": {
+    "photo": "svc5.webp",
+    "alt": "Recuperación de datos",
+    "h2": "Recuperación de datos",
+    "text": "Rescatamos tu información de discos, SSD, pendrives y tarjetas dañadas. Primero evaluamos el caso y te decimos qué se puede rescatar."
+   },
+   "home": {
+    "size": "small",
+    "photo": "svc5.webp",
+    "alt": "Discos rígidos y SSD para recuperación de datos",
+    "title": "Recuperación de datos",
+    "turnaround": "",
+    "text": "Evaluamos el caso y te decimos qué se puede rescatar antes de avanzar.",
+    "link_text": "Ver recuperación",
+    "order": 4
+   },
+   "menu": {
+    "group": "Reparación",
+    "position": 4
+   },
+   "seo_title": "Recuperación de datos en Paraná | MNR Computación",
+   "seo_description": "¿Borraste algo importante o tu disco dejó de funcionar? Evaluamos el caso, te decimos qué se puede rescatar y tratamos tu información con total confidencialidad."
+  },
+  {
+   "slug": "armado",
+   "title": "Armado de PC a medida",
+   "short_name": "Armado de PC",
+   "icon": "cpu",
+   "lead": "Armamos tu PC para gaming, trabajo, diseño o estudio, con los componentes que rinden para tu presupuesto.",
+   "body": "Elegimos cada componente pensando en tu uso real, para que no pagues de más ni te quedes corto. Vos nos contás para qué la vas a usar y cuánto querés gastar.",
+   "intro": "Diseñamos, armamos y probamos tu equipo antes de entregártelo listo para usar.",
+   "checks": [
+    "Asesoramiento sobre cada componente",
+    "Selección de piezas según uso y presupuesto",
+    "Armado prolijo y gestión de cables",
+    "Instalación del sistema y drivers",
+    "Pruebas de rendimiento y estabilidad"
+   ],
+   "features": "Entregamos el equipo funcionando, actualizado y optimizado, con 30 días corridos de garantía sobre el trabajo realizado y soporte para tus primeras dudas.",
+   "price": "",
+   "turnaround": "",
+   "note": "",
+   "faq": [
+    [
+     "¿Puedo elegir los componentes?",
+     "Sí. Te asesoramos sobre cada uno y los elegimos con vos según tu uso y tu presupuesto."
+    ],
+    [
+     "¿La entregan lista para usar?",
+     "Sí: con el sistema y los drivers instalados, y con pruebas de rendimiento y estabilidad hechas."
+    ],
+    [
+     "¿Tiene garantía?",
+     "30 días corridos sobre el trabajo realizado, y soporte para tus primeras dudas."
+    ]
+   ],
+   "photo": "sv-armado-main.webp",
+   "photo_a": "sv-armado-a.webp",
+   "photo_b": "sv-armado-b.webp",
+   "brochure": "folleto-armado-pc.pdf",
+   "order": 8,
+   "photo_alt": "Armado de PC a medida",
+   "photo_a_alt": "Armado de PC: detalle del trabajo",
+   "photo_b_alt": "Armado de PC: otro detalle del trabajo",
+   "card": {
+    "photo": "svc6.webp",
+    "alt": "Armado de PC a medida",
+    "h2": "Armado de PC a medida",
+    "text": "Armamos tu PC para gaming, trabajo o estudio y elegimos con vos cada componente según tu uso y tu presupuesto."
+   },
+   "home": {
+    "size": "small",
+    "photo": "svc6.webp",
+    "alt": "PC gamer armada a medida, con placa de video",
+    "title": "Armado de PC",
+    "turnaround": "",
+    "text": "Gaming, trabajo o estudio: cada componente según tu uso y tu presupuesto.",
+    "link_text": "Ver armado de PC",
+    "order": 5
+   },
+   "menu": {
+    "group": "Instalación",
+    "position": 7
+   },
+   "seo_title": "Armado de PC a medida en Paraná | MNR Computación",
+   "seo_description": "Armamos tu PC para gaming, trabajo, diseño o estudio, con los componentes que rinden para tu presupuesto."
+  }
+ ],
+ "works": [
+  {
+   "file": "img-0150.webp",
+   "title": "PC de escritorio con polvo acumulado",
+   "category": "computacion",
+   "featured": true,
+   "color": "#6e6d65",
+   "w": 1200,
+   "h": 1600,
+   "order": 1
+  },
+  {
+   "file": "img-0161.webp",
+   "title": "Interior de PC después de la limpieza",
+   "category": "computacion",
+   "featured": false,
+   "color": "#6a6b68",
+   "w": 1200,
+   "h": 1600,
+   "order": 2
+  },
+  {
+   "file": "img-1654.webp",
+   "title": "Equipo de escritorio revisado y probado",
+   "category": "computacion",
+   "featured": false,
+   "color": "#5e6267",
+   "w": 1200,
+   "h": 1600,
+   "order": 3
+  },
+  {
+   "file": "img-1883.webp",
+   "title": "Componentes nuevos para un armado",
+   "category": "computacion",
+   "featured": false,
+   "color": "#878681",
+   "w": 1200,
+   "h": 900,
+   "order": 4
+  },
+  {
+   "file": "img-0087.webp",
+   "title": "Limpieza del pin de carga",
+   "category": "celulares",
+   "featured": false,
+   "color": "#717579",
+   "w": 1200,
+   "h": 675,
+   "order": 5
+  },
+  {
+   "file": "img-0075.webp",
+   "title": "Cámara exterior instalada",
+   "category": "camaras",
+   "featured": false,
+   "color": "#78859f",
+   "w": 1200,
+   "h": 1600,
+   "order": 6
+  },
+  {
+   "file": "img-6444.webp",
+   "title": "Disipador de notebook antes de la limpieza",
+   "category": "computacion",
+   "featured": false,
+   "color": "#6b6e7c",
+   "w": 1200,
+   "h": 900,
+   "order": 7
+  },
+  {
+   "file": "img-6459.webp",
+   "title": "Disipador de notebook ya limpio",
+   "category": "computacion",
+   "featured": false,
+   "color": "#52638d",
+   "w": 1200,
+   "h": 900,
+   "order": 8
+  },
+  {
+   "file": "img-6509.webp",
+   "title": "Pasta térmica y memoria en notebook",
+   "category": "computacion",
+   "featured": true,
+   "color": "#535c60",
+   "w": 1200,
+   "h": 800,
+   "order": 9
+  },
+  {
+   "file": "img-6726.webp",
+   "title": "SSD y memoria para ampliar una notebook",
+   "category": "computacion",
+   "featured": false,
+   "color": "#5d6062",
+   "w": 1200,
+   "h": 900,
+   "order": 10
+  },
+  {
+   "file": "img-6946.webp",
+   "title": "Aplicación de pasta térmica en el procesador",
+   "category": "computacion",
+   "featured": false,
+   "color": "#62605f",
+   "w": 1200,
+   "h": 800,
+   "order": 11
+  },
+  {
+   "file": "img-6982.webp",
+   "title": "Reemplazo del disco por un SSD",
+   "category": "computacion",
+   "featured": true,
+   "color": "#717d80",
+   "w": 1200,
+   "h": 900,
+   "order": 12
+  },
+  {
+   "file": "img-7767.webp",
+   "title": "Interior de PC durante el mantenimiento",
+   "category": "computacion",
+   "featured": false,
+   "color": "#746e67",
+   "w": 1200,
+   "h": 1600,
+   "order": 13
+  },
+  {
+   "file": "img-7771.webp",
+   "title": "Revisión de cableado y componentes",
+   "category": "computacion",
+   "featured": false,
+   "color": "#6e6a67",
+   "w": 1200,
+   "h": 1600,
+   "order": 14
+  },
+  {
+   "file": "img-7809.webp",
+   "title": "Cambio de batería de notebook",
+   "category": "computacion",
+   "featured": false,
+   "color": "#65635a",
+   "w": 1200,
+   "h": 1600,
+   "order": 15
+  },
+  {
+   "file": "img-8825.webp",
+   "title": "Pantalla de celular rota",
+   "category": "celulares",
+   "featured": true,
+   "color": "#435c93",
+   "w": 1200,
+   "h": 1600,
+   "order": 16
+  },
+  {
+   "file": "img-0076.webp",
+   "title": "Cámara instalada en fachada",
+   "category": "camaras",
+   "featured": false,
+   "color": "#7b7b7d",
+   "w": 1200,
+   "h": 1600,
+   "order": 17
+  },
+  {
+   "file": "img-7811.webp",
+   "title": "Flasheo de BIOS con programador",
+   "category": "computacion",
+   "featured": true,
+   "color": "#696f7c",
+   "w": 1200,
+   "h": 1600,
+   "order": 18
+  },
+  {
+   "file": "img-8246.webp",
+   "title": "Placa y memoria para un equipo nuevo",
+   "category": "computacion",
+   "featured": false,
+   "color": "#7f7b79",
+   "w": 1200,
+   "h": 1600,
+   "order": 19
+  },
+  {
+   "file": "img-8270.webp",
+   "title": "PC de escritorio armada",
+   "category": "computacion",
+   "featured": false,
+   "color": "#7a7876",
+   "w": 1200,
+   "h": 1600,
+   "order": 20
+  },
+  {
+   "file": "img-8395.webp",
+   "title": "Instalación de Windows en notebook",
+   "category": "computacion",
+   "featured": false,
+   "color": "#635f93",
+   "w": 1200,
+   "h": 900,
+   "order": 21
+  },
+  {
+   "file": "img-8512.webp",
+   "title": "Instalación de Windows 11",
+   "category": "computacion",
+   "featured": true,
+   "color": "#173da8",
+   "w": 1200,
+   "h": 900,
+   "order": 22
+  },
+  {
+   "file": "img-8944.webp",
+   "title": "Fuente y almacenamiento instalados",
+   "category": "computacion",
+   "featured": false,
+   "color": "#767675",
+   "w": 1200,
+   "h": 1600,
+   "order": 23
+  },
+  {
+   "file": "img-8951.webp",
+   "title": "PC gamer armada a medida",
+   "category": "computacion",
+   "featured": true,
+   "color": "#626166",
+   "w": 1200,
+   "h": 1600,
+   "order": 24
+  },
+  {
+   "file": "img-8954.webp",
+   "title": "Equipo gamer con refrigeración RGB",
+   "category": "computacion",
+   "featured": false,
+   "color": "#585865",
+   "w": 1200,
+   "h": 900,
+   "order": 25
+  },
+  {
+   "file": "img-8993.webp",
+   "title": "Armado gamer con iluminación",
+   "category": "computacion",
+   "featured": false,
+   "color": "#595f5d",
+   "w": 1200,
+   "h": 1600,
+   "order": 26
+  },
+  {
+   "file": "modulo-en-prueba.webp",
+   "title": "Módulo nuevo en prueba antes de pegarlo",
+   "category": "celulares",
+   "featured": false,
+   "color": "#687892",
+   "w": 1200,
+   "h": 1600,
+   "order": 27
+  },
+  {
+   "file": "img-8283.webp",
+   "title": "Cámara de seguridad en un comercio",
+   "category": "camaras",
+   "featured": true,
+   "color": "#ac452d",
+   "w": 1200,
+   "h": 900,
+   "order": 28
+  },
+  {
+   "file": "img-9200.webp",
+   "title": "Disipador retirado para el cambio de pasta",
+   "category": "computacion",
+   "featured": false,
+   "color": "#606162",
+   "w": 1200,
+   "h": 1200,
+   "order": 29
+  },
+  {
+   "file": "img-9202.webp",
+   "title": "Cambio de pasta térmica",
+   "category": "computacion",
+   "featured": false,
+   "color": "#656667",
+   "w": 1200,
+   "h": 800,
+   "order": 30
+  },
+  {
+   "file": "img-9258.webp",
+   "title": "Disipador con polvo acumulado",
+   "category": "computacion",
+   "featured": false,
+   "color": "#7a776d",
+   "w": 1200,
+   "h": 900,
+   "order": 31
+  },
+  {
+   "file": "img-9260.webp",
+   "title": "Disipador limpio, listo para montar",
+   "category": "computacion",
+   "featured": false,
+   "color": "#6d6c67",
+   "w": 1200,
+   "h": 900,
+   "order": 32
+  }
+ ],
+ "reviews": [
+  {
+   "text": "Muy buena atención y precios justos. Lo recomiendo.",
+   "name": "Laura G.",
+   "rating": 5,
+   "featured": true,
+   "service": "",
+   "date": ""
+  },
+  {
+   "text": "Llevé la PC para un mantenimiento y quedó como nueva. Excelente trabajo.",
+   "name": "Martín P.",
+   "rating": 5,
+   "featured": true,
+   "service": "Mantenimiento de PC",
+   "date": ""
+  },
+  {
+   "text": "Atención muy amable, me explicaron todo con paciencia. Muy recomendable.",
+   "name": "Sofía R.",
+   "rating": 5,
+   "featured": true,
+   "service": "",
+   "date": ""
+  },
+  {
+   "text": "Servicio rápido y muy profesional.",
+   "name": "Diego M.",
+   "rating": 5,
+   "featured": true,
+   "service": "",
+   "date": ""
+  }
+ ],
+ "faqs": [
+  {
+   "placement": "home",
+   "question": "¿Cuánto demora un diagnóstico?",
+   "answer": "En la mayoría de los casos entregamos el diagnóstico el mismo día. Para fallas complejas a nivel placa puede demorar hasta 48 hs. Si es así, te avisamos antes."
+  },
+  {
+   "placement": "home",
+   "question": "¿Qué pasa si no acepto el presupuesto?",
+   "answer": "Nada: no reparamos sin tu aprobación. El diagnóstico y el presupuesto no tienen costo, así que retirás tu equipo y listo."
+  },
+  {
+   "placement": "home",
+   "question": "¿Mis datos están seguros?",
+   "answer": "Sí. No accedemos a tu información personal sin tu permiso. Cuando el trabajo lo requiere y el equipo lo permite, hacemos una copia de seguridad antes de intervenir. En recuperación de datos, el manejo de tu información es 100% confidencial."
+  },
+  {
+   "placement": "home",
+   "question": "¿Qué garantía tienen las reparaciones?",
+   "answer": "Cada reparación tiene 30 días corridos de garantía desde la entrega del equipo, por escrito. Cubre solo la reparación que hicimos. No cubre daños por golpes, humedad, manipulación por terceros, mal uso ni fallas de otros componentes."
+  },
+  {
+   "placement": "home",
+   "question": "¿Hacen visitas a domicilio o a comercios?",
+   "answer": "Las instalaciones de cámaras las hacemos en tu casa o en tu comercio, con relevamiento previo del lugar. Las reparaciones de PC, notebooks y celulares se hacen en el taller de Calle Ejemplo 123, donde están las herramientas. Si no podés acercar el equipo, escribinos y vemos tu caso."
+  },
+  {
+   "placement": "home",
+   "question": "¿Cuánto tarda la instalación de cámaras?",
+   "answer": "Una instalación nueva suele quedar lista entre 3 y 5 días desde que coordinamos, según la cantidad de cámaras y el lugar. Ampliar un sistema que ya tenés lleva de 2 a 4 días."
+  },
+  {
+   "placement": "home",
+   "question": "¿Instalan cámaras en comercios?",
+   "answer": "Sí, en hogares y en comercios de cualquier tamaño. Las cámaras tienen visión nocturna en alta definición y las ves desde tu celular."
+  },
+  {
+   "placement": "home",
+   "question": "¿Qué métodos de pago aceptan?",
+   "answer": "Aceptamos efectivo, transferencia bancaria, débito y tarjetas de crédito en cuotas. También podés pagar con billeteras virtuales como Mercado Pago."
+  },
+  {
+   "placement": "quote",
+   "question": "¿El precio es definitivo?",
+   "answer": "No. Es una estimación orientativa basada en casos similares. El valor final se confirma tras el diagnóstico del equipo, siempre antes de reparar y sin cargo."
+  },
+  {
+   "placement": "quote",
+   "question": "¿Tiene costo el diagnóstico?",
+   "answer": "No. Revisamos tu equipo y te pasamos el presupuesto sin cargo. Solo avanzamos con tu aprobación."
+  },
+  {
+   "placement": "quote",
+   "question": "¿Cuánto demora una reparación?",
+   "answer": "La mayoría de las reparaciones se resuelven entre 24 y 72 hs. Instalaciones de cámaras o mejoras a medida pueden tomar algunos días más."
+  },
+  {
+   "placement": "quote",
+   "question": "¿La garantía está incluida?",
+   "answer": "Sí. Cada reparación incluye 30 días corridos de garantía escrita desde la entrega del equipo, aplicable a la reparación efectuada."
+  },
+  {
+   "placement": "quote",
+   "question": "¿Puedo llevar el equipo sin turno?",
+   "answer": "Podés acercarte en nuestro horario de atención. Si querés agilizar, escribinos antes por WhatsApp y coordinamos para atenderte más rápido."
+  }
+ ],
+ "pages": {
+  "home": {
+   "title": "Inicio",
+   "seo_title": "Servicio técnico de PC, celulares y cámaras en Paraná | MNR Computación",
+   "seo_description": "Reparación de PC, notebooks y celulares e instalación de cámaras de seguridad en Paraná, Entre Ríos. Diagnóstico sin cargo, presupuesto antes de reparar y garantía escrita de 30 días."
+  },
+  "services": {
+   "title": "Servicios",
+   "seo_title": "Servicios: reparación de PC, notebooks, celulares y cámaras | MNR Computación",
+   "seo_description": "Todo lo que hacemos en el taller: reparación de PC y notebooks, celulares, cámaras de seguridad, recuperación de datos, instalación de Windows, insumos y armado de PC en Paraná."
+  },
+  "quote": {
+   "title": "Cotizar reparación",
+   "seo_title": "Cotizá tu reparación en un minuto | MNR Computación",
+   "seo_description": "Obtené un precio estimado de tu reparación en menos de un minuto. Elegí tu equipo y la falla, y enviá la cotización por WhatsApp. Sin compromiso."
+  },
+  "contact": {
+   "title": "Contacto",
+   "seo_title": "Contacto, horarios y cómo llegar | MNR Computación",
+   "seo_description": "Visitanos en Calle Ejemplo 123, Paraná (Entre Ríos) o escribinos por WhatsApp. Lunes, miércoles y viernes de 16 a 21 h; martes y jueves de 9 a 15 h; sábados de 12 a 15 h."
+  },
+  "works": {
+   "title": "Trabajos",
+   "seo_title": "Trabajos realizados: reparaciones, armados y cámaras | MNR Computación",
+   "seo_description": "Fotos de reparaciones, armados de PC, instalaciones de cámaras y trabajos en celulares hechos por MNR Computación en Paraná, Entre Ríos."
+  }
+ }
+}

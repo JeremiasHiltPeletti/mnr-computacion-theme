@@ -1,0 +1,27 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Dependencies and tool caches
+node_modules/
+__pycache__/
+*.pyc
+
+# Build packages (made with tools/zip.sh)
+*.zip
+
+# Backups made when deploying by hand on the server
+*.bak
+*.bak-*
+
+# Local environment, logs and secrets (none are needed by the theme)
+.env
+.env.*
+*.log
+wp-config.php
+
+# Note: dist/ is committed on purpose. The theme reads its CSS, JS and
+# fonts from dist/, so it works right after install without a build step.
