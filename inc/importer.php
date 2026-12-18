@@ -298,10 +298,16 @@ function mnr_import_content( $force = false ) {
 		'quote'    => array( 'page-quote.php', 'cotizar' ),
 		'contact'  => array( 'page-contact.php', 'contacto' ),
 		'works'    => array( 'page-works.php', 'trabajos' ),
+		'privacy'  => array( '', 'politica-de-privacidad' ),
+		'terms'    => array( '', MNR_TERMS_SLUG ),
 	);
 	foreach ( $data['pages'] as $k => $p ) {
 		list( $template, $slug ) = $pages[ $k ];
-		list( $id, $is_new )     = mnr_seed_post( 'page', 'page:' . $k, array( 'post_title' => $p['title'], 'post_name' => $slug ), $force );
+		$post                    = array( 'post_title' => $p['title'], 'post_name' => $slug );
+		if ( isset( $p['content'] ) ) {
+			$post['post_content'] = $p['content'];
+		}
+		list( $id, $is_new ) = mnr_seed_post( 'page', 'page:' . $k, $post, $force );
 		if ( $template ) {
 			update_post_meta( $id, '_wp_page_template', $template );
 		}
@@ -312,8 +318,11 @@ function mnr_import_content( $force = false ) {
 			update_option( 'show_on_front', 'page' );
 			update_option( 'page_on_front', $id );
 		}
+		if ( 'privacy' === $k ) {
+			update_option( 'wp_page_for_privacy_policy', $id );
+		}
 	}
-	$log[] = 'páginas listas (Inicio como portada)';
+	$log[] = 'páginas listas (Inicio como portada, Política de privacidad en Ajustes → Privacidad)';
 
 	// Settings: only when never saved (or with force). Missing photos are always filled in.
 	$settings = get_option( 'mnr_settings' );

@@ -15,17 +15,18 @@
  *   seo.php            title, description, canonical, Open Graph, JSON-LD, favicons
  *   importer.php       seed content importer (admin screen and WP-CLI: wp mnr import)
  *   cache.php          LiteSpeed page cache headers and purging on save
+ *   legal.php          privacy/terms links, Data Fiscal badge, legal shortcodes
  *
  * @package mnr
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MNR_VERSION', '1.1.0' );
+define( 'MNR_VERSION', '1.2.0' );
 define( 'MNR_DIR', get_template_directory() );
 define( 'MNR_URI', get_template_directory_uri() );
 
-foreach ( array( 'setup', 'migrations', 'cleanup', 'template-tags', 'settings', 'post-types', 'fields', 'prices', 'head', 'seo', 'importer', 'cache' ) as $mnr_file ) {
+foreach ( array( 'setup', 'migrations', 'cleanup', 'template-tags', 'settings', 'legal', 'post-types', 'fields', 'prices', 'head', 'seo', 'importer', 'cache' ) as $mnr_file ) {
 	require_once MNR_DIR . "/inc/{$mnr_file}.php";
 }
 unset( $mnr_file );

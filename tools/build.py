@@ -32,7 +32,7 @@ import base64, io, json, os, re, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # PHP files that render markup shared by every page.
-COMMON = ['header.php', 'footer.php', 'inc/template-tags.php']
+COMMON = ['header.php', 'footer.php', 'inc/template-tags.php', 'inc/legal.php']
 # Template key -> (its own PHP files, extra CSS, scripts it loads)
 TEMPLATES = {
     'home':     (['front-page.php'], ['src/css/home.css'], ['site']),

@@ -1481,6 +1481,14 @@ html.menu-open .hamburger__bars i:last-child { top: 5px; transform: rotate(-45de
 .site .site-footer__bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; max-width: var(--max); margin: 0 auto; text-align: left; color: var(--on-dark-3); border-top-color: var(--line-dark); font-size: 14px; }
 .site .site-footer__bar a { color: var(--on-dark-2); text-decoration: underline; text-underline-offset: 3px; }
 .site .site-footer__bar a:hover { color: #fff; }
+.site .site-footer__bar { padding-right: 96px; }
+.site .site-footer__legal { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.site .site-footer__fiscal { display: inline-block; margin-top: 16px; line-height: 0; border-radius: 3px; overflow: hidden; }
+.site .site-footer__fiscal img { width: 44px; height: 60px; }
+.quote-secure div > span a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.cform__privacy { margin-top: 12px; }
+.cform__privacy a, .contact-map__note a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+.contact-map__note { margin: 0; font-size: 14px; color: var(--faint); }
 .site .site-footer__social a:hover { border-color: var(--accent); }
 /* Instagram (stroke) and WhatsApp (fill) at the same optical size: the stroke
    spans 20 of the 24 viewBox units, so it is drawn slightly larger. */
@@ -1867,9 +1875,13 @@ html:has(.sv-switch__dd[open]) .wa-fab { opacity: 0; visibility: hidden; }
 .site .wiz-edit__row { padding: 8px 0; }
 
 /* Standard WordPress pages (page.php: e.g. privacy policy). */
-.mnr-text { max-width: 760px; }
+.mnr-text > * { max-width: 760px; }
 .mnr-text > * + * { margin-top: 1em; }
 .mnr-text h2 { font-size: var(--fs-2xl); margin-top: 1.6em; }
 .mnr-text h3 { font-size: var(--fs-lg); margin-top: 1.4em; }
-.mnr-text ul, .mnr-text ol { padding-left: 1.3em; }
+.mnr-text ul, .mnr-text ol { padding-left: 1.3em; list-style: disc; }
+.mnr-text ol { list-style: decimal; }
+.mnr-text li + li { margin-top: .4em; }
+.mnr-text h2[id] { scroll-margin-top: 96px; }
+.mnr-text blockquote { margin-left: 0; padding: 12px 18px; border-left: 3px solid var(--brand); background: var(--soft); }
 .mnr-text a { color: var(--brand); text-decoration: underline; }

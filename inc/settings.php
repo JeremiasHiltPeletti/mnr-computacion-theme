@@ -26,6 +26,11 @@ function mnr_settings_defaults() {
 		'province'            => 'Entre Ríos',
 		'map_url'             => '',
 		'instagram'           => 'https://www.instagram.com/example/',
+		// Legal identity shown on the legal pages ([mnr_business_data]) and in
+		// the footer. Empty values are simply left out.
+		'legal_name'          => '',
+		'tax_id'              => '',
+		'data_fiscal_url'     => '',
 		'hours'               => array(
 			0 => array( 'open' => 0, 'opens' => '', 'closes' => '' ),
 			1 => $open( '16:00', '21:00' ),
@@ -96,7 +101,7 @@ function mnr_sanitize_settings( $input ) {
 	$output   = (array) get_option( 'mnr_settings', array() );
 	$errors   = array();
 
-	foreach ( array( 'phone', 'street', 'postcode', 'city', 'province' ) as $key ) {
+	foreach ( array( 'phone', 'street', 'postcode', 'city', 'province', 'legal_name' ) as $key ) {
 		if ( isset( $input[ $key ] ) ) {
 			$output[ $key ] = sanitize_text_field( $input[ $key ] );
 		}
@@ -115,6 +120,25 @@ function mnr_sanitize_settings( $input ) {
 			$output['email'] = $email;
 		} else {
 			$errors[] = 'El email no es válido; quedó el anterior.';
+		}
+	}
+	if ( isset( $input['tax_id'] ) ) {
+		$tax_id = preg_replace( '/\D+/', '', $input['tax_id'] );
+		if ( '' === $tax_id ) {
+			$output['tax_id'] = '';
+		} elseif ( 11 === strlen( $tax_id ) ) {
+			$output['tax_id'] = substr( $tax_id, 0, 2 ) . '-' . substr( $tax_id, 2, 8 ) . '-' . substr( $tax_id, 10 );
+		} else {
+			$errors[] = 'El CUIT tiene que tener 11 números. Ejemplo: 20-12345678-9.';
+		}
+	}
+	if ( isset( $input['data_fiscal_url'] ) ) {
+		$url  = esc_url_raw( trim( $input['data_fiscal_url'] ) );
+		$host = (string) wp_parse_url( $url, PHP_URL_HOST );
+		if ( '' === $url || preg_match( '/(^|\.)(afip|arca)\.gob\.ar$/', $host ) ) {
+			$output['data_fiscal_url'] = $url;
+		} else {
+			$errors[] = 'El enlace de Data Fiscal tiene que ser el que da ARCA (empieza con https://qr.arca.gob.ar o https://qr.afip.gob.ar).';
 		}
 	}
 	foreach ( array( 'map_url', 'instagram', 'google_url' ) as $key ) {
@@ -250,6 +274,14 @@ function mnr_settings_page() {
 				<tr><th><label>Provincia</label></th><td><?php $input( 'province' ); ?></td></tr>
 				<tr><th><label>Enlace "Cómo llegar"</label></th><td><?php $input( 'map_url', 'url' ); ?><p class="description">Opcional. Si lo dejás vacío se arma solo con la dirección de arriba.</p></td></tr>
 				<tr><th><label>Instagram</label></th><td><?php $input( 'instagram', 'url' ); ?></td></tr>
+			</table>
+
+			<h2>Datos legales</h2>
+			<p class="mnr-help">Aparecen en la Política de privacidad y en los Términos y condiciones (donde está el código <code>[mnr_business_data]</code>). Si un dato queda vacío, no se muestra.</p>
+			<table class="form-table" role="presentation">
+				<tr><th><label>Titular o razón social</label></th><td><?php $input( 'legal_name' ); ?><p class="description">Nombre de la persona o empresa inscripta en ARCA.</p></td></tr>
+				<tr><th><label>CUIT</label></th><td><?php $input( 'tax_id', 'text', 'inputmode="numeric" placeholder="20-12345678-9" style="width:12em"' ); ?></td></tr>
+				<tr><th><label>Enlace de Data Fiscal (ARCA)</label></th><td><?php $input( 'data_fiscal_url', 'url' ); ?><p class="description">En ARCA, servicio "Data Fiscal" (Formulario 960/D), se genera un código QR con un enlace. Pegá acá ese enlace y el pie de página muestra el sello de Data Fiscal.</p></td></tr>
 			</table>
 
 			<h2>Horarios de atención</h2>

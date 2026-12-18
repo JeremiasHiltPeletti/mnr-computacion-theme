@@ -33,6 +33,8 @@ The site scores 100 in all four Lighthouse categories (Performance, Accessibilit
 - **Before/after image comparators** built on a native `<input type="range">`, so they work with keyboard and screen readers.
 - **"Open now / Closed" badge and opening-hours tables**, calculated in the browser from the admin hours in Argentina's time zone.
 - **Click-to-load map** on the contact page: a static image with a button. Google Maps only loads when the visitor asks for it.
+- **Privacy by design (Argentina, Ley 25.326):** no cookies are set for visitors and there is no analytics or tracking. The contact form and the quote calculator store nothing on the server: they build a WhatsApp message that the visitor chooses to send. Short notices with a link to the privacy policy appear where data is entered and on the click-to-load map.
+- **Legal pages kept in sync with the settings** (`inc/legal.php`): the privacy policy and terms are regular pages, but the business data (holder, CUIT, address, contact) and the service terms come from shortcodes (`[mnr_business_data]`, `[mnr_service_terms]`), so the owner edits them in one place. The footer links to both pages and shows ARCA's "Data Fiscal" badge (a local copy, served over HTTPS) once its link is set.
 - **Mobile menu** with focus trap, `inert`, Escape to close and `aria-expanded`. Respects `prefers-reduced-motion`.
 
 ### Performance
@@ -78,6 +80,7 @@ mnr/
 │   ├── post-types.php      Custom post types, taxonomy, admin columns
 │   ├── fields.php          Meta boxes: field definitions, rendering, sanitizing, saving
 │   ├── settings.php        Settings page (Settings API)
+│   ├── legal.php           Privacy/terms links, Data Fiscal badge, legal shortcodes
 │   ├── prices.php          Price list admin page and validation
 │   ├── template-tags.php   Template helpers: images, icons, hours, links
 │   ├── head.php            Inline CSS and fonts, script enqueueing, hero preload

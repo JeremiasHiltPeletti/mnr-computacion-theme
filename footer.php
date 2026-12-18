@@ -19,6 +19,7 @@ $mnr_home = 'home' === mnr_template() ? '#top' : mnr_home_url();
         <a aria-label="MNR Computación, inicio" class="brand" href="<?php echo esc_url( $mnr_home ); ?>"><img src="<?php echo esc_url( mnr_asset( 'assets/img/logo-1x.webp' ) ); ?>" alt="MNR Computación" width="238" height="72" loading="lazy" srcset="<?php echo esc_attr( mnr_asset( 'assets/img/logo-1x.webp' ) ); ?> 1x, <?php echo esc_attr( mnr_asset( 'assets/img/logo-2x.webp' ) ); ?> 2x" decoding="async"></a>
         <p class="site-footer__about">Reparación de computadoras y celulares, instalación de cámaras de seguridad y mantenimiento, con garantía escrita.</p>
         <p class="site-footer__about"><?php echo esc_html( mnr_address() ); ?></p>
+<?php mnr_footer_data_fiscal(); ?>
       </div>
       <div>
         <div class="site-footer__title">Páginas</div>
@@ -49,7 +50,7 @@ $mnr_home = 'home' === mnr_template() ? '#top' : mnr_home_url();
         </div>
       </div>
     </div>
-    <div class="site-footer__bar"><span>© <?php echo esc_html( wp_date( 'Y' ) ); ?> MNR Computación. Todos los derechos reservados.</span><a href="#condiciones" data-terms>Condiciones de servicio</a></div>
+    <div class="site-footer__bar"><span>© <?php echo esc_html( wp_date( 'Y' ) ); ?> MNR Computación. Todos los derechos reservados.</span><?php mnr_footer_legal(); ?></div>
     <a href="<?php echo esc_url( mnr_wa_link() ); ?>" target="_blank" rel="noopener" class="wa-fab is-hidden no-anim" aria-label="Consultar por WhatsApp"><?php echo mnr_svg_whatsapp(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG markup. ?><span class="wa-fab__label">Consultar por WhatsApp</span></a>
   </footer>
 
