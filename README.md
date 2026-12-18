@@ -146,6 +146,6 @@ The build needs Python 3 and `npx esbuild` (Node). It regenerates `dist/` and is
 
 ## Credits
 
-- Design and development: [your name and GitHub profile link]
+- Design and development: Jeremias Hilt Peletti ([@JeremiasHiltPeletti](https://github.com/JeremiasHiltPeletti))
 - Icons: [Lucide](https://lucide.dev) (ISC license)
 - Map image: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
