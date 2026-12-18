@@ -318,27 +318,6 @@
      'El cliente declara entregar el equipo en las condiciones detalladas en esta Orden de Servicio y acepta las condiciones aquí indicadas y los trabajos que posteriormente autorice.']
   ];
 
-  /* Background scroll lock --------------------------------------------------------
-     overflow:hidden stops the mouse wheel but not touch scrolling. Pinning the body
-     (position:fixed at the current offset) works in every browser; on release it
-     returns to exactly the same position. */
-  var lockedScroll = null;
-  function lockPage(on) {
-    var b = document.body, html = document.documentElement;
-    if (on && lockedScroll === null) {
-      lockedScroll = window.scrollY;
-      b.style.position = 'fixed'; b.style.top = -lockedScroll + 'px';
-      b.style.left = '0'; b.style.right = '0'; b.style.width = '100%';
-    } else if (!on && lockedScroll !== null) {
-      var y = lockedScroll; lockedScroll = null;
-      b.style.position = b.style.top = b.style.left = b.style.right = b.style.width = '';
-      var smooth = html.classList.contains('smooth');
-      if (smooth) html.classList.remove('smooth');   // jump back without animation
-      window.scrollTo(0, y);
-      if (smooth) html.classList.add('smooth');
-    }
-  }
-
   function initTerms() {
     var links = document.querySelectorAll('[data-terms]');
     if (!links.length || typeof HTMLDialogElement !== 'function') return;
@@ -383,9 +362,11 @@
       if (!dlg) build();
       if (dlg.open) return;
       lastFocus = document.activeElement;
-      lockPage(true);
-      dlg.showModal();
+      // Background scroll lock: html.terms-open sets overflow:hidden, like the
+      // menu and the lightbox. Pinning the body with position:fixed instead
+      // shifted the fixed header down on iOS when the toolbar was collapsed.
       document.documentElement.classList.add('terms-open');
+      dlg.showModal();
       dlg.querySelector('.terms__body').scrollTop = 0;
       void dlg.offsetWidth;                 // start the transition from the initial state
       dlg.classList.add('is-open');
@@ -394,10 +375,9 @@
     function close() {
       if (!dlg || !dlg.open) return;
       dlg.classList.remove('is-open');
-      document.documentElement.classList.remove('terms-open');
       setTimeout(function () {
         dlg.close();
-        lockPage(false);
+        document.documentElement.classList.remove('terms-open');
         if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
       }, 200);
       if (location.hash === '#condiciones') history.replaceState(null, '', location.pathname + location.search);

@@ -895,7 +895,7 @@ html.lb-open, html.lb-open body { overflow: hidden; }
    Not a legal page: it is what the customer signs on the service order when
    leaving a device, presented as a short sheet that reads in a minute.
    ========================================================================== */
-html.terms-open { overflow: hidden; }
+html.terms-open, html.terms-open body { overflow: hidden; }
 .terms {
   width: min(640px, calc(100% - 32px));
   max-height: min(86vh, 780px); max-height: min(86dvh, 780px);
