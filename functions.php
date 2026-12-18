@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MNR_VERSION', '1.2.2' );
+define( 'MNR_VERSION', '1.2.3' );
 define( 'MNR_DIR', get_template_directory() );
 define( 'MNR_URI', get_template_directory_uri() );
 

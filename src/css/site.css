@@ -1868,7 +1868,7 @@ html:has(.sv-switch__dd[open]) .wa-fab { opacity: 0; visibility: hidden; }
 .contact-map__facade:focus-visible { outline-offset: -4px; }
 .contact-map__osm { position: absolute; top: 0; right: 0; display: inline-flex; align-items: center; min-height: 28px; padding: 4px 10px; background: rgba(255,255,255,.85); color: #333; font-size: 11px; line-height: 1.4; text-decoration: none; }
 .contact-map__osm:hover { text-decoration: underline; }
-.page-hero__lead .status { margin-left: 4px; color: #fff; white-space: nowrap; }
+.page-hero__lead .status { display: flex; width: fit-content; margin-top: 14px; color: #fff; white-space: nowrap; }
 
 /* ---- Short-text line height -------------------------------------------------
    The body's 1.6 is for reading paragraphs. On labels, values, buttons and
